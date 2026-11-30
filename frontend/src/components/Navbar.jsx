@@ -19,8 +19,8 @@ export default function Navbar({ onRefresh, isRefreshing, isConnected, latency }
       <div className="flex items-center space-x-3">
         <Shield className="w-4 h-4 text-cyan-400" />
         <span className="font-semibold text-sm tracking-tight text-white">Sentinel AI</span>
-        <span className="text-neutral-600 text-xs">/</span>
-        <span className="text-xs text-neutral-400 hidden sm:inline">Security Operations Console</span>
+        <span className="text-neutral-400 text-xs">/</span>
+        <span className="text-xs text-neutral-300 hidden sm:inline">Security Operations Console</span>
       </div>
 
       {/* Right Telemetry & Sync */}

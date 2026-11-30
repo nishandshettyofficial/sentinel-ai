@@ -102,41 +102,25 @@ export default function ThreatIntelView({ onNavigateToLogs }) {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="pb-4 border-b border-neutral-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-start space-x-3.5">
-          <div className="p-2.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
-            <Globe2 className="w-5 h-5" />
-          </div>
-          <div>
-            <h2 className="text-base font-semibold text-white flex items-center space-x-2">
-              <span>Threat Intelligence &amp; Reputation</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-neutral-800 text-cyan-300 border border-neutral-700">
-                MODULE 3
-              </span>
-            </h2>
-            <p className="text-xs text-neutral-300 mt-0.5">
-              Query external threat feeds and cross-reference internal telemetry.
-            </p>
-          </div>
+      <div className="pb-4 border-b border-neutral-800 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h1 className="text-xl font-semibold text-white tracking-tight">
+            Threat Intelligence
+          </h1>
+          <p className="text-xs text-neutral-300 mt-1">
+            Query external reputation feeds and cross-reference internal telemetry.
+          </p>
         </div>
 
-        {/* Threat Provider Readiness Badges */}
-        <div className="flex flex-wrap items-center gap-2 self-start md:self-auto text-[10px] font-mono">
-          <span className={`px-2 py-1 rounded border flex items-center space-x-1.5 ${
-            providerStatus?.virustotal?.configured
-              ? 'bg-neutral-800 text-cyan-300 border-cyan-500/40'
-              : 'bg-neutral-800 text-neutral-300 border-neutral-700'
-          }`}>
-            <span className={`w-1.5 h-1.5 rounded-full ${providerStatus?.virustotal?.configured ? 'bg-cyan-400' : 'bg-neutral-400'}`}></span>
-            <span>VirusTotal: {providerStatus?.virustotal?.configured ? 'API Connected' : 'Curated Fallback'}</span>
+        {/* Threat Provider Readiness */}
+        <div className="flex flex-wrap items-center gap-4 text-xs text-neutral-300">
+          <span className="flex items-center space-x-1.5">
+            <span className={`w-1.5 h-1.5 rounded-full ${providerStatus?.virustotal?.configured ? 'bg-cyan-400' : 'bg-neutral-400'}`} />
+            <span>VirusTotal: {providerStatus?.virustotal?.configured ? 'Connected' : 'Fallback'}</span>
           </span>
-          <span className={`px-2 py-1 rounded border flex items-center space-x-1.5 ${
-            providerStatus?.abuseipdb?.configured
-              ? 'bg-neutral-800 text-cyan-300 border-cyan-500/40'
-              : 'bg-neutral-800 text-neutral-300 border-neutral-700'
-          }`}>
-            <span className={`w-1.5 h-1.5 rounded-full ${providerStatus?.abuseipdb?.configured ? 'bg-cyan-400' : 'bg-neutral-400'}`}></span>
-            <span>AbuseIPDB: {providerStatus?.abuseipdb?.configured ? 'API Connected' : 'Curated Fallback'}</span>
+          <span className="flex items-center space-x-1.5">
+            <span className={`w-1.5 h-1.5 rounded-full ${providerStatus?.abuseipdb?.configured ? 'bg-cyan-400' : 'bg-neutral-400'}`} />
+            <span>AbuseIPDB: {providerStatus?.abuseipdb?.configured ? 'Connected' : 'Fallback'}</span>
           </span>
         </div>
       </div>
@@ -251,7 +235,7 @@ export default function ThreatIntelView({ onNavigateToLogs }) {
               {/* Confidence Risk Score Meter */}
               <div className="flex items-center space-x-4 bg-neutral-950/80 p-3 rounded-xl border border-neutral-800 shrink-0">
                 <div className="text-right">
-                  <span className="text-[10px] font-mono text-neutral-400 uppercase block">Risk Score</span>
+                  <span className="text-[10px] font-mono text-neutral-300 uppercase block">Risk Score</span>
                   <span className={`text-xl font-mono font-bold ${
                     report.confidence_score >= 70 ? 'text-rose-400' :
                     report.confidence_score >= 30 ? 'text-amber-400' :

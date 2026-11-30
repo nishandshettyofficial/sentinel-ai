@@ -408,7 +408,7 @@ export default function AlertsList({ alerts = [], onAlertUpdated, onNavigateTab 
 
             {/* Description */}
             <div className="p-3.5 rounded-xl bg-neutral-950/60 border border-neutral-800 space-y-1">
-              <span className="text-neutral-300 font-mono text-[10px] font-bold uppercase tracking-wider">
+              <span className="text-neutral-200 font-mono text-[10px] font-bold uppercase tracking-wider">
                 Observation Narrative
               </span>
               <p className="text-xs text-neutral-100 leading-relaxed">

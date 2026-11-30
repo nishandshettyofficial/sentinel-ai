@@ -186,16 +186,11 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="pb-4 border-b border-neutral-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="pb-4 border-b border-neutral-800 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <div className="flex items-center space-x-2">
-            <h2 className="text-base font-semibold text-white tracking-tight">
-              Log Analyzer &amp; Threat Correlation
-            </h2>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-neutral-800 text-cyan-300 border border-neutral-700">
-              MODULE 2
-            </span>
-          </div>
+          <h1 className="text-xl font-semibold text-white tracking-tight">
+            Log Analyzer
+          </h1>
           <p className="text-xs text-neutral-300 mt-1">
             Upload CSV/JSON audit trails to validate formats and detect suspicious authentication patterns.
           </p>

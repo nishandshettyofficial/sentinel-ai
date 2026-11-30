@@ -129,34 +129,20 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="pb-4 border-b border-neutral-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-start space-x-3.5">
-          <div className="p-2.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
-            <Cpu className="w-5 h-5 text-cyan-400" />
-          </div>
-          <div>
-            <h2 className="text-base font-semibold text-white flex items-center space-x-2">
-              <span>AI Security Analyst &amp; Copilot</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-neutral-800 text-cyan-300 border border-neutral-700">
-                MODULE 4
-              </span>
-            </h2>
-            <p className="text-xs text-neutral-300 mt-0.5">
-              Automated alert explanations, forensic reasoning, and containment guidance.
-            </p>
-          </div>
+      <div className="pb-4 border-b border-neutral-800 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h1 className="text-xl font-semibold text-white tracking-tight">
+            AI Security Analyst
+          </h1>
+          <p className="text-xs text-neutral-300 mt-1">
+            Automated alert explanations, forensic reasoning, and containment guidance.
+          </p>
         </div>
 
         {/* Engine status indicator */}
-        <div className="flex items-center space-x-2 text-[10px] font-mono">
-          <span className={`px-2.5 py-1 rounded border flex items-center space-x-1.5 ${
-            aiStatus?.gemini_configured
-              ? 'bg-neutral-800 text-cyan-300 border-cyan-500/40'
-              : 'bg-neutral-800 text-neutral-300 border-neutral-700'
-          }`}>
-            <Cpu className="w-3.5 h-3.5 text-cyan-400" />
-            <span>Model: {aiStatus?.gemini_configured ? 'Gemini 2.5 Flash (Live)' : 'Grounded SOC Engine'}</span>
-          </span>
+        <div className="flex items-center space-x-2 text-xs text-neutral-300">
+          <Cpu className="w-3.5 h-3.5 text-cyan-400" />
+          <span>{aiStatus?.gemini_configured ? 'Gemini 2.5 Flash' : 'Grounded SOC Engine'}</span>
         </div>
       </div>
 
@@ -225,18 +211,18 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
 
           {/* Structured Analysis Results */}
           {!isExplaining && explanation && (
-            <div className="p-5 rounded-xl bg-neutral-900/90 border border-neutral-800 space-y-4">
+            <div className="p-5 rounded-lg bg-neutral-900 border border-neutral-800 divide-y divide-neutral-800">
               {/* Alert Header Metadata */}
-              <div className="border-b border-neutral-800 pb-3 space-y-1.5">
+              <div className="pb-3 space-y-1.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-2">
                     <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${getSeverityStyle(explanation.severity)}`}>
                       {explanation.severity}
                     </span>
-                    <span className="text-[10px] font-mono text-cyan-400">{explanation.rule_name}</span>
+                    <span className="text-[11px] font-mono text-cyan-400">{explanation.rule_name}</span>
                   </div>
-                  <span className="text-[10px] font-mono text-neutral-400">
-                    Engine: {explanation.provider === 'GEMINI_2_5_FLASH' ? 'Gemini 2.5 Flash' : 'Grounded Engine'}
+                  <span className="text-[11px] text-neutral-300">
+                    {explanation.provider === 'GEMINI_2_5_FLASH' ? 'Gemini 2.5 Flash' : 'Grounded Engine'}
                   </span>
                 </div>
                 <h3 className="text-sm font-semibold text-white leading-snug">
@@ -245,48 +231,48 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
               </div>
 
               {/* Section 1: What Happened */}
-              <div className="space-y-1">
-                <span className="text-[10px] font-mono text-cyan-400 font-bold uppercase tracking-wider flex items-center space-x-1">
-                  <Clock className="w-3 h-3" />
-                  <span>1. What Happened (Incident Narrative)</span>
+              <div className="py-3 space-y-1">
+                <span className="text-xs font-medium text-cyan-400 flex items-center space-x-1.5">
+                  <Clock className="w-3.5 h-3.5" />
+                  <span>What Happened</span>
                 </span>
-                <p className="text-xs text-neutral-200 leading-relaxed p-3 rounded-lg bg-neutral-950/70 border border-neutral-800/70">
+                <p className="text-xs text-neutral-200 leading-relaxed">
                   {explanation.what_happened}
                 </p>
               </div>
 
               {/* Section 2: Why It Is Suspicious */}
-              <div className="space-y-1">
-                <span className="text-[10px] font-mono text-amber-400 font-bold uppercase tracking-wider flex items-center space-x-1">
-                  <AlertTriangle className="w-3 h-3" />
-                  <span>2. Why It Is Suspicious (Correlation Trigger)</span>
+              <div className="py-3 space-y-1">
+                <span className="text-xs font-medium text-amber-400 flex items-center space-x-1.5">
+                  <AlertTriangle className="w-3.5 h-3.5" />
+                  <span>Why It Is Suspicious</span>
                 </span>
-                <p className="text-xs text-neutral-200 leading-relaxed p-3 rounded-lg bg-neutral-950/70 border border-neutral-800/70">
+                <p className="text-xs text-neutral-200 leading-relaxed">
                   {explanation.why_suspicious}
                 </p>
               </div>
 
               {/* Section 3: Potential Impact */}
-              <div className="space-y-1">
-                <span className="text-[10px] font-mono text-rose-400 font-bold uppercase tracking-wider flex items-center space-x-1">
-                  <ShieldAlert className="w-3 h-3" />
-                  <span>3. Potential Security Impact</span>
+              <div className="py-3 space-y-1">
+                <span className="text-xs font-medium text-rose-400 flex items-center space-x-1.5">
+                  <ShieldAlert className="w-3.5 h-3.5" />
+                  <span>Potential Security Impact</span>
                 </span>
-                <p className="text-xs text-neutral-200 leading-relaxed p-3 rounded-lg bg-neutral-950/70 border border-neutral-800/70">
+                <p className="text-xs text-neutral-200 leading-relaxed">
                   {explanation.potential_impact}
                 </p>
               </div>
 
               {/* Section 4: Tactical Defensive Actions */}
-              <div className="space-y-2">
-                <span className="text-[10px] font-mono text-cyan-400 font-bold uppercase tracking-wider flex items-center space-x-1">
-                  <CheckCircle2 className="w-3 h-3" />
-                  <span>4. Recommended Defensive Actions</span>
+              <div className="py-3 space-y-2">
+                <span className="text-xs font-medium text-cyan-400 flex items-center space-x-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>Recommended Actions</span>
                 </span>
-                <ul className="divide-y divide-neutral-800/70 rounded-lg bg-neutral-950/70 border border-neutral-800/70 text-xs">
+                <ul className="space-y-1.5 text-xs">
                   {explanation.defensive_recommendations?.map((rec, i) => (
-                    <li key={i} className="flex items-start space-x-2 p-2.5 text-neutral-200">
-                      <span className="text-cyan-400 font-mono font-bold shrink-0 mt-0.5">{i+1}.</span>
+                    <li key={i} className="flex items-start space-x-2 text-neutral-200">
+                      <span className="text-cyan-400 font-mono shrink-0">{i + 1}.</span>
                       <span className="leading-snug">{rec}</span>
                     </li>
                   ))}
@@ -295,20 +281,20 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
 
               {/* MITRE ATT&CK Mapping */}
               {explanation.mitre_attack_mapping && (
-                <div className="p-3 rounded-lg bg-neutral-950 border border-neutral-800 flex items-center justify-between text-xs font-mono">
+                <div className="py-3 flex items-center justify-between text-xs">
                   <div>
-                    <span className="text-neutral-400 text-[10px] block">MITRE ATT&amp;CK TECHNIQUE</span>
-                    <span className="text-cyan-300 font-semibold">{explanation.mitre_attack_mapping.technique}</span>
+                    <span className="text-neutral-300 text-[11px] block">MITRE ATT&amp;CK Technique</span>
+                    <span className="text-cyan-300 font-mono font-medium">{explanation.mitre_attack_mapping.technique}</span>
                   </div>
                   <div className="text-right">
-                    <span className="text-neutral-400 text-[10px] block">TACTIC</span>
-                    <span className="text-neutral-200">{explanation.mitre_attack_mapping.tactic}</span>
+                    <span className="text-neutral-300 text-[11px] block">Tactic</span>
+                    <span className="text-neutral-200 font-mono">{explanation.mitre_attack_mapping.tactic}</span>
                   </div>
                 </div>
               )}
 
               {/* Grounding & Ethics Disclaimer */}
-              <div className="p-2.5 rounded bg-amber-950/20 border border-amber-500/30 text-[10px] font-mono text-amber-200 leading-tight flex items-start space-x-2">
+              <div className="pt-3 text-[11px] text-amber-200/90 leading-tight flex items-start space-x-2">
                 <Info className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
                 <span>{explanation.disclaimer}</span>
               </div>

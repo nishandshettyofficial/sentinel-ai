@@ -401,112 +401,63 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
   return (
     <div className="space-y-6 pb-12">
       {/* Module Header & High-Level Actions */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-neutral-800">
-        <div className="space-y-1">
-          <div className="flex items-center space-x-2.5">
-            <div className="w-8 h-8 rounded-lg bg-rose-950/80 border border-rose-500/40 flex items-center justify-center text-rose-400">
-              <ShieldAlert className="w-4 h-4" />
-            </div>
-            <h2 className="text-lg font-semibold text-white tracking-tight flex items-center space-x-2">
-              <span>Incident Response &amp; Containment</span>
-              <span className="text-[10px] font-mono font-normal px-2 py-0.5 rounded-full bg-neutral-800 text-cyan-300 border border-neutral-700">
-                NIST SP 800-61
-              </span>
-            </h2>
-          </div>
-          <p className="text-xs text-neutral-300 font-mono">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-neutral-800">
+        <div>
+          <h1 className="text-xl font-semibold text-white tracking-tight">
+            Incident Response
+          </h1>
+          <p className="text-xs text-neutral-300 mt-1">
             Orchestrate incident lifecycle, forensic investigations, and remediation workflows.
           </p>
         </div>
 
-        <div className="flex items-center space-x-3">
+        <div className="flex items-center space-x-2">
           <button
             type="button"
             onClick={() => loadData(true)}
             disabled={isRefreshing}
-            className="p-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 hover:text-cyan-400 transition-colors duration-150"
+            className="p-2 rounded-md bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 hover:text-white transition-colors duration-150"
             title="Refresh incidents"
           >
-            <RefreshCw className="w-4 h-4 text-cyan-400" />
+            <RefreshCw className="w-4 h-4" />
           </button>
 
           <button
             type="button"
             onClick={() => setIsCreateModalOpen(true)}
-            className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-mono text-xs font-bold transition-colors duration-150 flex items-center space-x-2 border border-rose-500/40"
+            className="px-3.5 py-1.5 rounded-md bg-rose-600 hover:bg-rose-500 text-white text-xs font-medium transition-colors duration-150 flex items-center space-x-1.5"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-3.5 h-3.5" />
             <span>New Incident</span>
           </button>
         </div>
       </div>
 
-      {/* Metrics Summary Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        <div className="p-3.5 rounded-xl bg-neutral-900/90 border border-neutral-800 flex flex-col justify-between">
-          <span className="text-[10px] font-mono text-neutral-300 uppercase tracking-wider flex items-center justify-between">
-            <span>TOTAL CASES</span>
-            <Layers className="w-3.5 h-3.5 text-neutral-400" />
-          </span>
-          <div className="flex items-baseline space-x-2 mt-2">
-            <span className="text-2xl font-bold font-mono text-white">{metrics.total}</span>
-            <span className="text-[10px] font-mono text-neutral-400">recorded</span>
-          </div>
+      {/* Unified 6-Column Metrics Strip */}
+      <div className="rounded-lg bg-neutral-900 border border-neutral-800 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y lg:divide-y-0 lg:divide-x divide-neutral-800">
+        <div className="p-4">
+          <span className="text-xs font-medium text-neutral-300 block">Total Cases</span>
+          <span className="text-2xl font-semibold font-mono tabular-nums text-white mt-1 block">{metrics.total}</span>
         </div>
-
-        <div className="p-3.5 rounded-xl bg-neutral-900/90 border border-rose-500/30 flex flex-col justify-between">
-          <span className="text-[10px] font-mono text-rose-400 uppercase tracking-wider flex items-center justify-between">
-            <span>OPEN / TRIAGE</span>
-            <AlertTriangle className="w-3.5 h-3.5 text-rose-400" />
-          </span>
-          <div className="flex items-baseline space-x-2 mt-2">
-            <span className="text-2xl font-bold font-mono text-rose-400">{metrics.open}</span>
-            <span className="text-[10px] font-mono text-rose-300">unassigned</span>
-          </div>
+        <div className="p-4">
+          <span className="text-xs font-medium text-neutral-300 block">Open</span>
+          <span className="text-2xl font-semibold font-mono tabular-nums text-rose-400 mt-1 block">{metrics.open}</span>
         </div>
-
-        <div className="p-3.5 rounded-xl bg-neutral-900/90 border border-amber-500/30 flex flex-col justify-between">
-          <span className="text-[10px] font-mono text-amber-400 uppercase tracking-wider flex items-center justify-between">
-            <span>INVESTIGATING</span>
-            <Activity className="w-3.5 h-3.5 text-amber-400" />
-          </span>
-          <div className="flex items-baseline space-x-2 mt-2">
-            <span className="text-2xl font-bold font-mono text-amber-400">{metrics.investigating}</span>
-            <span className="text-[10px] font-mono text-amber-300">active</span>
-          </div>
+        <div className="p-4">
+          <span className="text-xs font-medium text-neutral-300 block">Investigating</span>
+          <span className="text-2xl font-semibold font-mono tabular-nums text-amber-400 mt-1 block">{metrics.investigating}</span>
         </div>
-
-        <div className="p-3.5 rounded-xl bg-neutral-900/90 border border-cyan-500/30 flex flex-col justify-between">
-          <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-wider flex items-center justify-between">
-            <span>CONTAINED</span>
-            <Shield className="w-3.5 h-3.5 text-cyan-400" />
-          </span>
-          <div className="flex items-baseline space-x-2 mt-2">
-            <span className="text-2xl font-bold font-mono text-cyan-400">{metrics.contained}</span>
-            <span className="text-[10px] font-mono text-cyan-300">isolated</span>
-          </div>
+        <div className="p-4">
+          <span className="text-xs font-medium text-neutral-300 block">Contained</span>
+          <span className="text-2xl font-semibold font-mono tabular-nums text-cyan-400 mt-1 block">{metrics.contained}</span>
         </div>
-
-        <div className="p-3.5 rounded-xl bg-neutral-900/90 border border-neutral-700 flex flex-col justify-between">
-          <span className="text-[10px] font-mono text-cyan-300 uppercase tracking-wider flex items-center justify-between">
-            <span>RESOLVED</span>
-            <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400" />
-          </span>
-          <div className="flex items-baseline space-x-2 mt-2">
-            <span className="text-2xl font-bold font-mono text-cyan-300">{metrics.resolved}</span>
-            <span className="text-[10px] font-mono text-neutral-400">remediated</span>
-          </div>
+        <div className="p-4">
+          <span className="text-xs font-medium text-neutral-300 block">Resolved</span>
+          <span className="text-2xl font-semibold font-mono tabular-nums text-neutral-100 mt-1 block">{metrics.resolved}</span>
         </div>
-
-        <div className="p-3.5 rounded-xl bg-neutral-900/90 border border-neutral-800 flex flex-col justify-between">
-          <span className="text-[10px] font-mono text-neutral-300 uppercase tracking-wider flex items-center justify-between">
-            <span>SEV 1 CRITICAL</span>
-            <Flame className="w-3.5 h-3.5 text-rose-500" />
-          </span>
-          <div className="flex items-baseline space-x-2 mt-2">
-            <span className="text-2xl font-bold font-mono text-rose-400">{metrics.critical}</span>
-            <span className="text-[10px] font-mono text-neutral-400">priority</span>
-          </div>
+        <div className="p-4">
+          <span className="text-xs font-medium text-neutral-300 block">Sev 1 Critical</span>
+          <span className="text-2xl font-semibold font-mono tabular-nums text-rose-400 mt-1 block">{metrics.critical}</span>
         </div>
       </div>
 
