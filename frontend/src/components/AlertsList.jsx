@@ -43,7 +43,7 @@ export default function AlertsList({ alerts = [], onAlertUpdated, onNavigateTab 
       case 'MEDIUM':
         return 'bg-cyan-950/80 text-cyan-300 border-cyan-500/40';
       default:
-        return 'bg-slate-800 text-slate-300 border-slate-700';
+        return 'bg-neutral-800 text-neutral-300 border-neutral-700';
     }
   };
 
@@ -56,9 +56,9 @@ export default function AlertsList({ alerts = [], onAlertUpdated, onNavigateTab 
       case 'RESOLVED':
         return 'bg-cyan-950/60 text-cyan-300 border-cyan-500/30';
       case 'DISMISSED':
-        return 'bg-slate-800 text-slate-300 border-slate-700';
+        return 'bg-neutral-800 text-neutral-300 border-neutral-700';
       default:
-        return 'bg-slate-800 text-slate-300 border-slate-700';
+        return 'bg-neutral-800 text-neutral-300 border-neutral-700';
     }
   };
 
@@ -123,101 +123,93 @@ export default function AlertsList({ alerts = [], onAlertUpdated, onNavigateTab 
   return (
     <div className="space-y-3">
       {/* Filter Tabs */}
-      <div className="flex items-center justify-between pb-1 border-b border-slate-800 text-[11px] font-mono">
+      <div className="flex items-center justify-between pb-2 border-b border-neutral-800 text-xs">
         <div className="flex items-center space-x-1">
           {['ALL', 'CRITICAL', 'HIGH', 'MEDIUM', 'LOW'].map((sev) => (
             <button
               type="button"
               key={sev}
               onClick={() => setSeverityFilter(sev)}
-              className={`px-2 py-0.5 rounded transition-colors duration-150 ${
+              className={`px-2 py-0.5 rounded-md text-[11px] font-medium transition-colors duration-150 ${
                 severityFilter === sev
-                  ? 'bg-slate-800 text-cyan-300 font-bold border border-slate-700'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-neutral-800 text-white'
+                  : 'text-neutral-400 hover:text-neutral-200'
               }`}
             >
-              {sev}
+              {sev === 'ALL' ? 'All' : sev.charAt(0) + sev.slice(1).toLowerCase()}
             </button>
           ))}
         </div>
-        <span className="text-slate-400 text-[10px]">
-          {filteredAlerts.length} / {alerts.length}
+        <span className="text-neutral-400 font-mono tabular-nums text-[11px]">
+          {filteredAlerts.length}/{alerts.length}
         </span>
       </div>
 
       {filteredAlerts.length === 0 ? (
-        <div className="p-8 text-center text-xs font-mono text-slate-400 border border-dashed border-slate-800 rounded-xl">
-          NO UNRESOLVED SECURITY ALERTS MATCHING FILTER
+        <div className="py-10 text-center text-xs text-neutral-400">
+          No alerts matching filter.
         </div>
       ) : (
-        <div className="divide-y divide-slate-800/80 rounded-xl border border-slate-800 bg-slate-950/60 max-h-[460px] overflow-y-auto">
+        <div className="divide-y divide-neutral-800 max-h-[460px] overflow-y-auto">
           {filteredAlerts.map((alert) => (
             <div 
               key={alert.id}
-              className="p-3.5 hover:bg-slate-900/80 transition-colors duration-150 flex flex-col justify-between space-y-2.5 group"
+              className="py-3 first:pt-1 last:pb-1 flex flex-col space-y-2 group"
             >
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-start space-x-2.5">
-                  <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold border shrink-0 mt-0.5 ${getSeverityStyle(alert.severity)}`}>
-                    {alert.severity}
-                  </span>
-                  <div>
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-start space-x-2.5 min-w-0">
+                  <span
+                    className={`w-2 h-2 rounded-full shrink-0 mt-1.5 ${
+                      alert.severity === 'CRITICAL'
+                        ? 'bg-rose-500'
+                        : alert.severity === 'HIGH'
+                        ? 'bg-amber-500'
+                        : alert.severity === 'MEDIUM'
+                        ? 'bg-cyan-500'
+                        : 'bg-neutral-500'
+                    }`}
+                    title={alert.severity}
+                  />
+                  <div className="min-w-0">
                     <button
                       type="button"
                       onClick={() => setSelectedAlert(alert)}
-                      className="text-left text-xs font-semibold text-slate-100 hover:text-cyan-300 transition-colors duration-150 leading-snug"
+                      className="text-left text-xs font-medium text-neutral-100 hover:text-cyan-400 transition-colors duration-150 leading-snug line-clamp-1"
                     >
                       {alert.title}
                     </button>
-                    <p className="text-[11px] text-slate-300 mt-0.5 line-clamp-2">
+                    <p className="text-[11px] text-neutral-400 mt-0.5 line-clamp-1">
                       {alert.description}
                     </p>
                   </div>
                 </div>
-                <div className="flex flex-col items-end gap-1 shrink-0">
-                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded border ${getStatusBadge(alert.status)}`}>
-                    {alert.status}
-                  </span>
-                  <span className="text-[10px] font-mono text-amber-300 bg-amber-950/40 px-1.5 py-0.5 rounded border border-amber-500/20">
-                    UNCONFIRMED
-                  </span>
-                </div>
+                <span className="text-[11px] font-mono text-neutral-400 shrink-0">
+                  {alert.status}
+                </span>
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-slate-800/60 text-[10px] font-mono text-slate-300">
-                <div className="flex items-center space-x-3">
-                  <span className="text-cyan-400 flex items-center space-x-1">
-                    <Terminal className="w-3 h-3" />
-                    <span>{alert.rule_name}</span>
-                  </span>
-                  {alert.source_ip && (
-                    <span>SRC: <span className="text-slate-100">{alert.source_ip}</span></span>
-                  )}
-                  {alert.target_user && (
-                    <span>TGT: <span className="text-slate-100">{alert.target_user}</span></span>
-                  )}
+              <div className="flex items-center justify-between pl-4 text-[11px] font-mono text-neutral-400">
+                <div className="flex items-center space-x-3 truncate">
+                  <span className="text-neutral-300">{alert.source_ip || alert.rule_name}</span>
+                  <span>·</span>
+                  <span>{new Date(alert.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <div className="flex items-center space-x-1 text-slate-300">
-                    <Clock className="w-3 h-3" />
-                    <span>{new Date(alert.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
-                  </div>
+                <div className="flex items-center space-x-2 shrink-0">
                   <button
                     type="button"
                     title="Promote to Incident"
                     onClick={() => handleOpenPromote(alert)}
-                    className="px-2 py-0.5 rounded bg-rose-950/50 hover:bg-rose-900/80 border border-rose-500/30 text-rose-300 hover:text-white transition-colors duration-150 flex items-center space-x-1 text-[10px] font-mono"
+                    className="px-2 py-0.5 rounded bg-neutral-800 hover:bg-neutral-700 text-rose-400 hover:text-rose-300 transition-colors duration-150 text-[11px] font-sans font-medium"
                   >
-                    <ShieldAlert className="w-3 h-3 text-rose-400" />
-                    <span className="hidden sm:inline">Promote</span>
+                    Promote
                   </button>
                   <button
                     type="button"
                     title="Inspect Alert"
                     onClick={() => setSelectedAlert(alert)}
-                    className="p-1 rounded text-slate-300 hover:text-cyan-400 transition-colors duration-150"
+                    className="px-2 py-0.5 rounded bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white transition-colors duration-150 text-[11px] font-sans font-medium"
                   >
-                    <Eye className="w-3.5 h-3.5" />
+                    Inspect
                   </button>
                 </div>
               </div>
@@ -229,9 +221,9 @@ export default function AlertsList({ alerts = [], onAlertUpdated, onNavigateTab 
       {/* Forensic Evidence Detail Modal */}
       {selectedAlert && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-          <div className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl shadow-lg p-6 space-y-5 text-xs text-slate-200 max-h-[90vh] overflow-y-auto">
+          <div className="w-full max-w-2xl bg-neutral-900 border border-neutral-700 rounded-2xl shadow-lg p-6 space-y-5 text-xs text-neutral-200 max-h-[90vh] overflow-y-auto">
             {/* Modal Header */}
-            <div className="flex items-start justify-between border-b border-slate-800 pb-4">
+            <div className="flex items-start justify-between border-b border-neutral-800 pb-4">
               <div className="space-y-1.5">
                 <div className="flex items-center space-x-2">
                   <span className={`px-2.5 py-0.5 rounded text-[10px] font-mono font-bold border ${getSeverityStyle(selectedAlert.severity)}`}>
@@ -256,7 +248,7 @@ export default function AlertsList({ alerts = [], onAlertUpdated, onNavigateTab 
                   setPromotedIncident(null);
                   setPromotionError('');
                 }}
-                className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors duration-150"
+                className="p-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white transition-colors duration-150"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -292,8 +284,8 @@ export default function AlertsList({ alerts = [], onAlertUpdated, onNavigateTab 
 
             {/* Promote to Incident Form */}
             {showPromoteForm && (
-              <div className="p-4 rounded-xl bg-slate-950/90 border border-rose-500/40 space-y-3">
-                <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+              <div className="p-4 rounded-xl bg-neutral-950/90 border border-rose-500/40 space-y-3">
+                <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
                   <h4 className="text-xs font-bold text-rose-300 font-mono flex items-center space-x-2">
                     <ShieldAlert className="w-4 h-4 text-rose-400" />
                     <span>PROMOTE ALERT TO SECURITY INCIDENT (SEV 1 - 4)</span>
@@ -301,7 +293,7 @@ export default function AlertsList({ alerts = [], onAlertUpdated, onNavigateTab 
                   <button 
                     type="button"
                     onClick={() => setShowPromoteForm(false)}
-                    className="text-slate-400 hover:text-slate-200 text-xs font-mono"
+                    className="text-neutral-400 hover:text-neutral-200 text-xs font-mono"
                   >
                     Cancel
                   </button>
@@ -315,11 +307,11 @@ export default function AlertsList({ alerts = [], onAlertUpdated, onNavigateTab 
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div>
-                    <label className="block text-[10px] font-mono text-slate-400 mb-1 uppercase">Incident Severity</label>
+                    <label className="block text-[10px] font-mono text-neutral-400 mb-1 uppercase">Incident Severity</label>
                     <select
                       value={promoteForm.severity_override}
                       onChange={(e) => setPromoteForm({ ...promoteForm, severity_override: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-rose-500 font-mono"
+                      className="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-neutral-200 focus:outline-none focus:border-rose-500 font-mono"
                     >
                       <option value="CRITICAL">CRITICAL (Immediate Containment)</option>
                       <option value="HIGH">HIGH (Urgent Investigation)</option>
@@ -329,33 +321,33 @@ export default function AlertsList({ alerts = [], onAlertUpdated, onNavigateTab 
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-mono text-slate-400 mb-1 uppercase">Assigned SOC Lead</label>
+                    <label className="block text-[10px] font-mono text-neutral-400 mb-1 uppercase">Assigned SOC Lead</label>
                     <input
                       type="text"
                       value={promoteForm.assigned_analyst}
                       onChange={(e) => setPromoteForm({ ...promoteForm, assigned_analyst: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-rose-500 font-mono"
+                      className="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-neutral-200 focus:outline-none focus:border-rose-500 font-mono"
                       placeholder="e.g. Lead Analyst, SecOps Team"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-mono text-slate-400 mb-1 uppercase">Incident Executive Brief / Summary</label>
+                  <label className="block text-[10px] font-mono text-neutral-400 mb-1 uppercase">Incident Executive Brief / Summary</label>
                   <textarea
                     rows={2}
                     value={promoteForm.summary_override}
                     onChange={(e) => setPromoteForm({ ...promoteForm, summary_override: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-rose-500"
+                    className="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-neutral-200 focus:outline-none focus:border-rose-500"
                     placeholder="Brief description of incident context and immediate escalation reason..."
                   />
                 </div>
 
-                <div className="flex justify-end space-x-2 pt-1 border-t border-slate-800/80">
+                <div className="flex justify-end space-x-2 pt-1 border-t border-neutral-800/80">
                   <button
                     type="button"
                     onClick={() => setShowPromoteForm(false)}
-                    className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-300 transition"
+                    className="px-3 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-xs font-mono text-neutral-300 transition"
                   >
                     Cancel
                   </button>
@@ -388,45 +380,45 @@ export default function AlertsList({ alerts = [], onAlertUpdated, onNavigateTab 
                 <p className="font-bold text-amber-300 uppercase tracking-wide text-[10px] font-mono mb-0.5">
                   Unconfirmed Behavioral Anomaly • SOC Triage Required
                 </p>
-                <p className="text-slate-300">
+                <p className="text-neutral-300">
                   {selectedAlert.evidence?.disclaimer || "Alert represents a detected behavioral anomaly and must be investigated before confirming as malicious."}
                 </p>
               </div>
             </div>
 
             {/* Alert Metadata Grid */}
-            <div className="rounded-lg bg-slate-950/80 border border-slate-800 grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-800 font-mono text-[11px]">
+            <div className="rounded-lg bg-neutral-950/80 border border-neutral-800 grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-neutral-800 font-mono text-[11px]">
               <div className="p-3">
-                <span className="text-slate-300 block text-[10px]">CORRELATION RULE</span>
+                <span className="text-neutral-300 block text-[10px]">CORRELATION RULE</span>
                 <span className="text-cyan-400 font-semibold truncate block mt-0.5">{selectedAlert.rule_name}</span>
               </div>
               <div className="p-3">
-                <span className="text-slate-300 block text-[10px]">SOURCE IP</span>
-                <span className="text-slate-100 font-semibold block mt-0.5">{selectedAlert.source_ip || 'Internal / N/A'}</span>
+                <span className="text-neutral-300 block text-[10px]">SOURCE IP</span>
+                <span className="text-neutral-100 font-semibold block mt-0.5">{selectedAlert.source_ip || 'Internal / N/A'}</span>
               </div>
               <div className="p-3">
-                <span className="text-slate-300 block text-[10px]">TARGET ACCOUNT</span>
-                <span className="text-slate-100 font-semibold block mt-0.5">{selectedAlert.target_user || 'Multiple / System'}</span>
+                <span className="text-neutral-300 block text-[10px]">TARGET ACCOUNT</span>
+                <span className="text-neutral-100 font-semibold block mt-0.5">{selectedAlert.target_user || 'Multiple / System'}</span>
               </div>
               <div className="p-3">
-                <span className="text-slate-300 block text-[10px]">TIMESTAMP</span>
-                <span className="text-slate-100 block mt-0.5">{new Date(selectedAlert.created_at).toLocaleString()}</span>
+                <span className="text-neutral-300 block text-[10px]">TIMESTAMP</span>
+                <span className="text-neutral-100 block mt-0.5">{new Date(selectedAlert.created_at).toLocaleString()}</span>
               </div>
             </div>
 
             {/* Description */}
-            <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-1">
-              <span className="text-slate-300 font-mono text-[10px] font-bold uppercase tracking-wider">
+            <div className="p-3.5 rounded-xl bg-neutral-950/60 border border-neutral-800 space-y-1">
+              <span className="text-neutral-300 font-mono text-[10px] font-bold uppercase tracking-wider">
                 Observation Narrative
               </span>
-              <p className="text-xs text-slate-100 leading-relaxed">
+              <p className="text-xs text-neutral-100 leading-relaxed">
                 {selectedAlert.description}
               </p>
             </div>
 
             {/* Forensic Evidence Detail Breakdown */}
             {selectedAlert.evidence && (
-              <div className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+              <div className="p-3.5 rounded-xl bg-neutral-950/80 border border-neutral-800 space-y-2">
                 <span className="text-cyan-400 font-mono text-[10px] font-bold uppercase tracking-wider flex items-center space-x-1.5">
                   <FileCode2 className="w-3.5 h-3.5" />
                   <span>Forensic Telemetry Evidence</span>
@@ -436,9 +428,9 @@ export default function AlertsList({ alerts = [], onAlertUpdated, onNavigateTab 
                   {Object.entries(selectedAlert.evidence).map(([key, val]) => {
                     if (key === 'disclaimer' || key === 'recommendation') return null;
                     return (
-                      <div key={key} className="p-2 rounded bg-slate-900 border border-slate-800/60 flex items-start justify-between gap-2">
-                        <span className="text-slate-400 uppercase text-[10px]">{key.replace(/_/g, ' ')}:</span>
-                        <span className="text-slate-200 text-right truncate font-medium">
+                      <div key={key} className="p-2 rounded bg-neutral-900 border border-neutral-800/60 flex items-start justify-between gap-2">
+                        <span className="text-neutral-400 uppercase text-[10px]">{key.replace(/_/g, ' ')}:</span>
+                        <span className="text-neutral-200 text-right truncate font-medium">
                           {typeof val === 'object' ? JSON.stringify(val) : String(val)}
                         </span>
                       </div>
@@ -458,7 +450,7 @@ export default function AlertsList({ alerts = [], onAlertUpdated, onNavigateTab 
             )}
 
             {/* Triage Status Actions */}
-            <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <div className="pt-2 border-t border-neutral-800 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center space-x-2">
                 <button
                   type="button"
@@ -481,7 +473,7 @@ export default function AlertsList({ alerts = [], onAlertUpdated, onNavigateTab 
               </div>
 
               <div className="flex items-center space-x-2">
-                <span className="text-[11px] font-mono text-slate-400 mr-1">
+                <span className="text-[11px] font-mono text-neutral-400 mr-1">
                   Status:
                 </span>
                 <button
@@ -491,7 +483,7 @@ export default function AlertsList({ alerts = [], onAlertUpdated, onNavigateTab 
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors duration-150 ${
                     selectedAlert.status === 'INVESTIGATING'
                       ? 'bg-amber-600 text-white font-bold'
-                      : 'bg-slate-800 hover:bg-slate-700 text-amber-300'
+                      : 'bg-neutral-800 hover:bg-neutral-700 text-amber-300'
                   }`}
                 >
                   Investigate
@@ -503,7 +495,7 @@ export default function AlertsList({ alerts = [], onAlertUpdated, onNavigateTab 
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors duration-150 ${
                     selectedAlert.status === 'RESOLVED'
                       ? 'bg-cyan-600 text-white font-bold'
-                      : 'bg-slate-800 hover:bg-slate-700 text-cyan-300'
+                      : 'bg-neutral-800 hover:bg-neutral-700 text-cyan-300'
                   }`}
                 >
                   Resolve
@@ -514,8 +506,8 @@ export default function AlertsList({ alerts = [], onAlertUpdated, onNavigateTab 
                   onClick={() => handleStatusChange(selectedAlert.id, 'DISMISSED')}
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors duration-150 ${
                     selectedAlert.status === 'DISMISSED'
-                      ? 'bg-slate-600 text-white font-bold'
-                      : 'bg-slate-800 hover:bg-slate-700 text-slate-300'
+                      ? 'bg-neutral-600 text-white font-bold'
+                      : 'bg-neutral-800 hover:bg-neutral-700 text-neutral-300'
                   }`}
                 >
                   Dismiss

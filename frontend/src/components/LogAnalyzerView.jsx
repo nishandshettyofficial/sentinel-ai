@@ -148,7 +148,7 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
     switch (status) {
       case 'SUCCESS':
         return (
-          <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-cyan-300 border border-cyan-500/30">
+          <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded text-[10px] font-mono bg-neutral-800 text-cyan-300 border border-cyan-500/30">
             <ShieldCheck className="w-3 h-3" />
             <span>ALLOW</span>
           </span>
@@ -179,24 +179,24 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
       case 'MEDIUM':
         return 'bg-cyan-950/80 text-cyan-300 border-cyan-500/40';
       default:
-        return 'bg-slate-800 text-slate-300 border-slate-700';
+        return 'bg-neutral-800 text-neutral-300 border-neutral-700';
     }
   };
 
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="pb-4 border-b border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="pb-4 border-b border-neutral-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2">
             <h2 className="text-base font-semibold text-white tracking-tight">
               Log Analyzer &amp; Threat Correlation
             </h2>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-neutral-800 text-cyan-300 border border-neutral-700">
               MODULE 2
             </span>
           </div>
-          <p className="text-xs text-slate-300 mt-1">
+          <p className="text-xs text-neutral-300 mt-1">
             Upload CSV/JSON audit trails to validate formats and detect suspicious authentication patterns.
           </p>
         </div>
@@ -204,12 +204,12 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
         {/* Sample Ingestion and Downloads */}
         <div className="flex flex-wrap items-center gap-2">
           {samples.map((s) => (
-            <div key={s.key} className="inline-flex items-center rounded-lg bg-slate-800 border border-slate-700 p-0.5">
+            <div key={s.key} className="inline-flex items-center rounded-lg bg-neutral-800 border border-neutral-700 p-0.5">
               <button
                 type="button"
                 onClick={() => handleSampleIngest(s.key)}
                 disabled={isProcessing}
-                className="flex items-center space-x-1.5 px-2.5 py-1 text-slate-200 hover:text-white text-xs font-mono transition-colors duration-150 disabled:opacity-50"
+                className="flex items-center space-x-1.5 px-2.5 py-1 text-neutral-200 hover:text-white text-xs font-mono transition-colors duration-150 disabled:opacity-50"
                 title={`Run detection on sample: ${s.description}`}
               >
                 <Play className="w-3 h-3 text-cyan-400 fill-cyan-400" />
@@ -222,7 +222,7 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
               <a
                 href={getSampleDownloadUrl(s.key)}
                 download={s.filename}
-                className="p-1 text-slate-300 hover:text-cyan-400 transition-colors duration-150 border-l border-slate-700"
+                className="p-1 text-neutral-300 hover:text-cyan-400 transition-colors duration-150 border-l border-neutral-700"
                 title={`Download ${s.filename} to test file upload`}
               >
                 <Download className="w-3 h-3" />
@@ -233,8 +233,8 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
       </div>
 
       {/* Upload & Ingestion Container */}
-      <div className="p-5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-4">
-        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+      <div className="p-5 rounded-xl bg-neutral-900/90 border border-neutral-800 space-y-4">
+        <div className="flex items-center justify-between border-b border-neutral-800 pb-3">
           <div className="flex items-center space-x-2">
             <button
               type="button"
@@ -242,7 +242,7 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
               className={`flex items-center space-x-2 px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors duration-150 ${
                 activeInputTab === 'upload' 
                   ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40' 
-                  : 'text-slate-300 hover:text-white'
+                  : 'text-neutral-300 hover:text-white'
               }`}
             >
               <Upload className="w-3.5 h-3.5" />
@@ -254,14 +254,14 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
               className={`flex items-center space-x-2 px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors duration-150 ${
                 activeInputTab === 'raw' 
                   ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40' 
-                  : 'text-slate-300 hover:text-white'
+                  : 'text-neutral-300 hover:text-white'
               }`}
             >
               <FileCode className="w-3.5 h-3.5" />
               <span>Paste Raw Logs</span>
             </button>
           </div>
-          <span className="text-[11px] font-mono text-slate-400 hidden sm:inline">
+          <span className="text-[11px] font-mono text-neutral-400 hidden sm:inline">
             Max upload: 10MB • Enforces text encoding &amp; schema safety
           </span>
         </div>
@@ -281,7 +281,7 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
             className={`w-full border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-colors duration-150 ${
               dragOver 
                 ? 'border-cyan-400 bg-cyan-950/20' 
-                : 'border-slate-700 hover:border-slate-600 bg-slate-950/50'
+                : 'border-neutral-700 hover:border-neutral-600 bg-neutral-950/50'
             }`}
           >
             <input
@@ -294,10 +294,10 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
             <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mx-auto text-cyan-400 mb-3">
               <Upload className="w-6 h-6" />
             </div>
-            <p className="text-xs font-semibold text-slate-100">
+            <p className="text-xs font-semibold text-neutral-100">
               {isProcessing ? 'Validating, Parsing & Correlating Telemetry...' : 'Drop CSV or JSON security log file here, or click to browse'}
             </p>
-            <p className="text-[11px] text-slate-300 font-mono mt-1">
+            <p className="text-[11px] text-neutral-300 font-mono mt-1">
               Supports standard authentication, audit, SSH, and web server logs
             </p>
           </button>
@@ -307,20 +307,20 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
         {activeInputTab === 'raw' && (
           <form onSubmit={handleRawSubmit} className="space-y-3">
             <div className="flex items-center justify-between text-xs font-mono">
-              <span className="text-slate-300">PASTE RAW AUDIT LOG RECORDS:</span>
+              <span className="text-neutral-300">PASTE RAW AUDIT LOG RECORDS:</span>
               <div className="flex items-center space-x-2">
-                <span className="text-slate-400 text-[11px]">FORMAT:</span>
+                <span className="text-neutral-400 text-[11px]">FORMAT:</span>
                 <button
                   type="button"
                   onClick={() => setRawFormat('csv')}
-                  className={`px-2 py-0.5 rounded text-[11px] ${rawFormat === 'csv' ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30' : 'text-slate-400'}`}
+                  className={`px-2 py-0.5 rounded text-[11px] ${rawFormat === 'csv' ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30' : 'text-neutral-400'}`}
                 >
                   CSV
                 </button>
                 <button
                   type="button"
                   onClick={() => setRawFormat('json')}
-                  className={`px-2 py-0.5 rounded text-[11px] ${rawFormat === 'json' ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30' : 'text-slate-400'}`}
+                  className={`px-2 py-0.5 rounded text-[11px] ${rawFormat === 'json' ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30' : 'text-neutral-400'}`}
                 >
                   JSON
                 </button>
@@ -335,7 +335,7 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
                   ? 'timestamp,source_ip,user_identity,event_type,action,status\n2026-11-27T08:00:00Z,192.168.1.10,admin,AUTH_FAILED,LOGIN,FAILURE'
                   : '[{"timestamp": "2026-11-27T08:00:00Z", "source_ip": "192.168.1.10", "user_identity": "admin", "event_type": "AUTH_FAILED", "status": "FAILURE"}]'
               }
-              className="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-xs font-mono text-slate-200 placeholder-slate-400 focus:outline-none focus:border-cyan-500/50"
+              className="w-full bg-neutral-950 border border-neutral-800 rounded-lg p-3 text-xs font-mono text-neutral-200 placeholder-neutral-400 focus:outline-none focus:border-cyan-500/50"
             />
             <div className="flex justify-end">
               <button
@@ -373,13 +373,13 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
               </h3>
             </div>
             <div className="flex items-center space-x-3 text-xs font-mono">
-              <span className="text-slate-300">
+              <span className="text-neutral-300">
                 Parsed: <span className="text-cyan-400 font-bold">{uploadResult.records_parsed}</span>
               </span>
-              <span className="text-slate-300">
+              <span className="text-neutral-300">
                 Stored: <span className="text-cyan-300 font-bold">{uploadResult.records_stored}</span>
               </span>
-              <span className="text-slate-300">
+              <span className="text-neutral-300">
                 Threats Flagged: <span className="text-rose-400 font-bold">{uploadResult.alerts_detected}</span>
               </span>
             </div>
@@ -387,9 +387,9 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
 
           {/* Errors list if any */}
           {uploadResult.errors?.length > 0 && (
-            <div className="p-3 rounded bg-slate-900 border border-rose-500/40 text-[11px] font-mono text-rose-300">
+            <div className="p-3 rounded bg-neutral-900 border border-rose-500/40 text-[11px] font-mono text-rose-300">
               <p className="font-bold mb-1">Diagnostic Notice:</p>
-              <ul className="list-disc list-inside space-y-0.5 text-slate-300">
+              <ul className="list-disc list-inside space-y-0.5 text-neutral-300">
                 {uploadResult.errors.map((err, i) => (
                   <li key={i}>{err}</li>
                 ))}
@@ -399,14 +399,14 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
 
           {/* Generated Alerts Cards */}
           {uploadResult.alerts?.length > 0 && (
-            <div className="space-y-2 pt-2 border-t border-slate-800">
+            <div className="space-y-2 pt-2 border-t border-neutral-800">
               <p className="text-[11px] font-mono text-amber-300 font-bold uppercase tracking-wider flex items-center space-x-1.5">
                 <ShieldAlert className="w-3.5 h-3.5 text-amber-400" />
                 <span>Correlated Threat Alerts Generated:</span>
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {uploadResult.alerts.map((al) => (
-                  <div key={al.id} className="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1.5 text-xs">
+                  <div key={al.id} className="p-3 rounded-lg bg-neutral-900/90 border border-neutral-800 space-y-1.5 text-xs">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center space-x-2">
                         <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${getSeverityStyle(al.severity)}`}>
@@ -418,13 +418,13 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
                       </div>
                       <span className="text-[10px] font-mono text-cyan-400">{al.rule_name}</span>
                     </div>
-                    <h4 className="font-semibold text-slate-200">{al.title}</h4>
-                    <p className="text-[11px] text-slate-400">{al.description}</p>
+                    <h4 className="font-semibold text-neutral-200">{al.title}</h4>
+                    <p className="text-[11px] text-neutral-400">{al.description}</p>
                     {al.evidence && (
-                      <div className="pt-1.5 border-t border-slate-800/80 text-[10px] font-mono text-slate-400 space-y-1">
+                      <div className="pt-1.5 border-t border-neutral-800/80 text-[10px] font-mono text-neutral-400 space-y-1">
                         <div className="flex items-center justify-between">
-                          {al.source_ip && <span>SRC: <b className="text-slate-300">{al.source_ip}</b> </span>}
-                          {al.target_user && <span>TGT: <b className="text-slate-300">{al.target_user}</b></span>}
+                          {al.source_ip && <span>SRC: <b className="text-neutral-300">{al.source_ip}</b> </span>}
+                          {al.target_user && <span>TGT: <b className="text-neutral-300">{al.target_user}</b></span>}
                         </div>
                         {al.evidence.recommendation && (
                           <p className="text-cyan-300/90 text-[10px] italic">
@@ -442,14 +442,14 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
       )}
 
       {/* Database Log Records Explorer */}
-      <div className="p-5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-4">
+      <div className="p-5 rounded-xl bg-neutral-900/90 border border-neutral-800 space-y-4">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
           <div>
-            <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-200 flex items-center space-x-2">
+            <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-200 flex items-center space-x-2">
               <FileText className="w-4 h-4 text-cyan-400" />
               <span>Parsed Security Event Repository</span>
             </h3>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-neutral-400">
               Showing {records.length} of {totalRecords} records • Real-time query &amp; investigation
             </p>
           </div>
@@ -458,14 +458,14 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
           <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
             {/* Search Input */}
             <div className="relative flex-1 sm:w-48">
-              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -tranneutral-y-1/2 text-neutral-400" />
               <input
                 type="text"
                 placeholder="Search IP, user..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && loadRecords(1)}
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-400 focus:outline-none focus:border-cyan-500/50 font-mono"
+                className="w-full bg-neutral-950 border border-neutral-800 rounded-lg pl-9 pr-3 py-1.5 text-xs text-neutral-200 placeholder-neutral-400 focus:outline-none focus:border-cyan-500/50 font-mono"
               />
             </div>
 
@@ -473,7 +473,7 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
             <select
               value={timeRangeFilter}
               onChange={(e) => { setTimeRangeFilter(e.target.value); setTimeout(() => loadRecords(1), 0); }}
-              className="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1.5 text-xs font-mono text-slate-200 focus:outline-none"
+              className="bg-neutral-950 border border-neutral-800 rounded-lg px-2 py-1.5 text-xs font-mono text-neutral-200 focus:outline-none"
             >
               <option value="ALL">All Time</option>
               <option value="1h">Last 1 Hour</option>
@@ -486,7 +486,7 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
             <select
               value={eventTypeFilter}
               onChange={(e) => { setEventTypeFilter(e.target.value); setTimeout(() => loadRecords(1), 0); }}
-              className="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1.5 text-xs font-mono text-slate-200 focus:outline-none"
+              className="bg-neutral-950 border border-neutral-800 rounded-lg px-2 py-1.5 text-xs font-mono text-neutral-200 focus:outline-none"
             >
               <option value="ALL">All Event Types</option>
               <option value="AUTH_FAILED">AUTH_FAILED</option>
@@ -500,7 +500,7 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
             <select
               value={statusFilter}
               onChange={(e) => { setStatusFilter(e.target.value); setTimeout(() => loadRecords(1), 0); }}
-              className="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1.5 text-xs font-mono text-slate-200 focus:outline-none"
+              className="bg-neutral-950 border border-neutral-800 rounded-lg px-2 py-1.5 text-xs font-mono text-neutral-200 focus:outline-none"
             >
               <option value="ALL">All Verdicts</option>
               <option value="SUCCESS">ALLOW</option>
@@ -512,7 +512,7 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
             <button
               type="button"
               onClick={() => loadRecords(page)}
-              className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors duration-150"
+              className="p-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 border border-neutral-700 transition-colors duration-150"
               title="Refresh logs"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isLoadingRecords ? 'animate-spin motion-reduce:animate-none text-cyan-400' : ''}`} />
@@ -522,7 +522,7 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
             <div className="flex items-center space-x-1">
               <a
                 href={getExportLogsUrl({ format: 'csv', search, eventType: eventTypeFilter, status: statusFilter })}
-                className="flex items-center space-x-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-cyan-400 text-xs font-mono border border-slate-700 transition-colors duration-150"
+                className="flex items-center space-x-1 px-2.5 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 hover:text-cyan-400 text-xs font-mono border border-neutral-700 transition-colors duration-150"
                 title="Export filtered records as CSV"
               >
                 <FileDown className="w-3.5 h-3.5" />
@@ -530,7 +530,7 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
               </a>
               <a
                 href={getExportLogsUrl({ format: 'json', search, eventType: eventTypeFilter, status: statusFilter })}
-                className="flex items-center space-x-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-cyan-400 text-xs font-mono border border-slate-700 transition-colors duration-150"
+                className="flex items-center space-x-1 px-2.5 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 hover:text-cyan-400 text-xs font-mono border border-neutral-700 transition-colors duration-150"
                 title="Export filtered records as JSON"
               >
                 <FileCode className="w-3.5 h-3.5" />
@@ -541,9 +541,9 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
         </div>
 
         {/* Records Table */}
-        <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/60">
+        <div className="overflow-x-auto rounded-xl border border-neutral-800 bg-neutral-950/60">
           <table className="w-full text-left text-xs font-mono">
-            <thead className="bg-slate-900 text-slate-300 uppercase text-[10px] tracking-wider border-b border-slate-800">
+            <thead className="bg-neutral-900 text-neutral-300 uppercase text-[10px] tracking-wider border-b border-neutral-800">
               <tr>
                 <th className="py-2.5 px-3">Timestamp (UTC)</th>
                 <th className="py-2.5 px-3">Event Type</th>
@@ -554,10 +554,10 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
                 <th className="py-2.5 px-3 text-right">Inspection</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60">
+            <tbody className="divide-y divide-neutral-800/60">
               {records.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-8 text-center text-slate-300 text-xs">
+                  <td colSpan={7} className="py-8 text-center text-neutral-300 text-xs">
                     {isLoadingRecords ? 'QUERYING DATABASE LOGS...' : 'NO MATCHING SECURITY LOGS FOUND'}
                   </td>
                 </tr>
@@ -568,49 +568,49 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
                     <React.Fragment key={row.id}>
                       <tr 
                         onClick={() => setExpandedRowId(isExpanded ? null : row.id)}
-                        className="hover:bg-slate-900/80 transition-colors duration-150 cursor-pointer"
+                        className="hover:bg-neutral-900/80 transition-colors duration-150 cursor-pointer"
                       >
-                        <td className="py-2.5 px-3 text-slate-300 text-[11px]">
+                        <td className="py-2.5 px-3 text-neutral-300 text-[11px]">
                           {new Date(row.timestamp).toISOString().replace('T', ' ').slice(0, 19)}
                         </td>
                         <td className="py-2.5 px-3 text-cyan-300 font-semibold">
                           {row.event_type}
                         </td>
-                        <td className="py-2.5 px-3 text-slate-200">
+                        <td className="py-2.5 px-3 text-neutral-200">
                           {row.action}
                         </td>
-                        <td className="py-2.5 px-3 text-slate-200">
-                          <span className="bg-slate-900 px-1.5 py-0.5 rounded border border-slate-800">
+                        <td className="py-2.5 px-3 text-neutral-200">
+                          <span className="bg-neutral-900 px-1.5 py-0.5 rounded border border-neutral-800">
                             {row.source_ip}
                           </span>
                         </td>
-                        <td className="py-2.5 px-3 text-slate-200">
-                          {row.user_identity || <span className="text-slate-300">—</span>}
+                        <td className="py-2.5 px-3 text-neutral-200">
+                          {row.user_identity || <span className="text-neutral-300">—</span>}
                         </td>
                         <td className="py-2.5 px-3">
                           {getStatusBadge(row.status)}
                         </td>
-                        <td className="py-2.5 px-3 text-right text-slate-300">
+                        <td className="py-2.5 px-3 text-right text-neutral-300">
                           {isExpanded ? <ChevronUp className="w-4 h-4 ml-auto" /> : <ChevronDown className="w-4 h-4 ml-auto" />}
                         </td>
                       </tr>
                       {isExpanded && (
-                        <tr className="bg-slate-950 border-y border-cyan-500/20">
+                        <tr className="bg-neutral-950 border-y border-cyan-500/20">
                           <td colSpan={7} className="p-4 text-xs font-mono">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                               <div>
-                                <p className="text-[10px] text-slate-400 uppercase mb-1">Normalized Event Metadata</p>
-                                <div className="space-y-1 text-slate-300">
+                                <p className="text-[10px] text-neutral-400 uppercase mb-1">Normalized Event Metadata</p>
+                                <div className="space-y-1 text-neutral-300">
                                   <p>Event ID: <span className="text-cyan-400">#{row.id}</span></p>
-                                  <p>Source IP: <span className="text-slate-100">{row.source_ip}</span></p>
-                                  {row.destination_ip && <p>Destination IP: <span className="text-slate-100">{row.destination_ip}</span></p>}
-                                  {row.user_identity && <p>Identity: <span className="text-slate-100">{row.user_identity}</span></p>}
+                                  <p>Source IP: <span className="text-neutral-100">{row.source_ip}</span></p>
+                                  {row.destination_ip && <p>Destination IP: <span className="text-neutral-100">{row.destination_ip}</span></p>}
+                                  {row.user_identity && <p>Identity: <span className="text-neutral-100">{row.user_identity}</span></p>}
                                   <p>Severity Rating: <span className="text-amber-400">{row.severity}</span></p>
                                 </div>
                               </div>
                               <div>
-                                <p className="text-[10px] text-slate-400 uppercase mb-1">Parsed JSON Payload</p>
-                                <pre className="p-2.5 rounded bg-slate-900 text-[11px] text-slate-200 overflow-x-auto border border-slate-800">
+                                <p className="text-[10px] text-neutral-400 uppercase mb-1">Parsed JSON Payload</p>
+                                <pre className="p-2.5 rounded bg-neutral-900 text-[11px] text-neutral-200 overflow-x-auto border border-neutral-800">
                                   {JSON.stringify(row.details || {}, null, 2)}
                                 </pre>
                               </div>
@@ -627,7 +627,7 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
         </div>
 
         {/* Pagination Controls */}
-        <div className="flex items-center justify-between text-xs font-mono text-slate-300 pt-2">
+        <div className="flex items-center justify-between text-xs font-mono text-neutral-300 pt-2">
           <span>
             Page {page} of {totalPages} ({totalRecords} total events)
           </span>
@@ -636,7 +636,7 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
               type="button"
               onClick={() => { const p = Math.max(1, page - 1); setPage(p); loadRecords(p); }}
               disabled={page <= 1 || isLoadingRecords}
-              className="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-40 transition-colors duration-150"
+              className="px-3 py-1.5 rounded bg-neutral-800 hover:bg-neutral-700 disabled:opacity-40 transition-colors duration-150"
             >
               Previous
             </button>
@@ -644,7 +644,7 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
               type="button"
               onClick={() => { const p = Math.min(totalPages, page + 1); setPage(p); loadRecords(p); }}
               disabled={page >= totalPages || isLoadingRecords}
-              className="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-40 transition-colors duration-150"
+              className="px-3 py-1.5 rounded bg-neutral-800 hover:bg-neutral-700 disabled:opacity-40 transition-colors duration-150"
             >
               Next
             </button>

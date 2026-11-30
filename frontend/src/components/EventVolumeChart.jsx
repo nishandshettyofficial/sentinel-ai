@@ -21,8 +21,8 @@ export default function EventVolumeChart({ data }) {
   const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload && payload.length) {
       return (
-        <div className="bg-slate-900 border border-slate-700 p-3 rounded-lg shadow-xl text-xs font-mono">
-          <p className="text-slate-400 font-bold mb-1.5">{label}</p>
+        <div className="bg-neutral-900 border border-neutral-700 p-3 rounded-lg text-xs font-mono">
+          <p className="text-neutral-300 font-semibold mb-1.5">{label}</p>
           <div className="space-y-1">
             <p className="text-cyan-400 flex items-center justify-between space-x-4">
               <span>Total Events:</span>
@@ -61,16 +61,16 @@ export default function EventVolumeChart({ data }) {
               <stop offset="95%" stopColor="#f43f5e" stopOpacity={0.0}/>
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="#27272a" vertical={false} />
           <XAxis 
             dataKey="timestamp" 
-            stroke="#64748b" 
+            stroke="#71717a" 
             fontSize={11} 
             tickLine={false} 
             fontFamily="JetBrains Mono" 
           />
           <YAxis 
-            stroke="#64748b" 
+            stroke="#71717a" 
             fontSize={11} 
             tickLine={false} 
             fontFamily="JetBrains Mono" 

@@ -60,7 +60,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#090d16] text-slate-100 flex flex-col font-sans selection:bg-cyan-500/30 selection:text-cyan-200">
+    <div className="min-h-screen bg-neutral-950 text-neutral-100 flex flex-col font-sans selection:bg-cyan-500/20 selection:text-cyan-200">
       <Navbar 
         onRefresh={loadData} 
         isRefreshing={isRefreshing} 
@@ -76,8 +76,8 @@ export default function App() {
           systemHealth={systemHealth}
         />
 
-        <main className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">
-          <div className="max-w-7xl mx-auto space-y-6">
+        <main className="flex-1 overflow-y-auto px-6 py-6 lg:px-8">
+          <div className="max-w-[1400px] mx-auto space-y-6">
             {currentTab === 'dashboard' && (
               <DashboardView
                 summary={summary}
@@ -106,20 +106,20 @@ export default function App() {
             )}
 
             {currentTab !== 'dashboard' && currentTab !== 'logs' && currentTab !== 'threats' && currentTab !== 'ai' && currentTab !== 'incidents' && (
-              <div className="p-12 rounded-xl bg-slate-900/90 border border-slate-800/80 text-center space-y-4 max-w-2xl mx-auto my-12">
-                <div className="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700/80 flex items-center justify-center mx-auto text-cyan-400">
+              <div className="p-12 rounded-xl bg-neutral-900/90 border border-neutral-800/80 text-center space-y-4 max-w-2xl mx-auto my-12">
+                <div className="w-12 h-12 rounded-xl bg-neutral-800 border border-neutral-700/80 flex items-center justify-center mx-auto text-cyan-400">
                   <Construction className="w-6 h-6" />
                 </div>
                 <h3 className="text-lg font-semibold text-white tracking-tight">
                   {currentTab === 'reports' ? 'PDF Security Report Generator' : 'Module Unavailable'}
                 </h3>
-                <p className="text-xs text-slate-300 leading-relaxed font-mono">
+                <p className="text-xs text-neutral-300 leading-relaxed font-mono">
                   Module architecture verified and queued for progressive milestone delivery.
                 </p>
                 <button
                   type="button"
                   onClick={() => setCurrentTab('dashboard')}
-                  className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-cyan-400 border border-slate-700 transition-colors duration-150"
+                  className="px-4 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-xs font-mono text-cyan-400 border border-neutral-700 transition-colors duration-150"
                 >
                   Return to Security Dashboard
                 </button>

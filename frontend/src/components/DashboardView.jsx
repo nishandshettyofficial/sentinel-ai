@@ -1,176 +1,158 @@
 import React from 'react';
-import { 
-  ShieldAlert, 
-  Activity, 
-  Ban, 
-  AlertTriangle, 
-  TrendingUp, 
-  Flame, 
-  Layers,
-  ArrowRight,
-  Radio
-} from 'lucide-react';
-import MetricCard from './MetricCard';
+import { ArrowRight } from 'lucide-react';
 import EventVolumeChart from './EventVolumeChart';
 import SeverityDistribution from './SeverityDistribution';
 import AlertsList from './AlertsList';
 import RecentActivityTable from './RecentActivityTable';
 
-export default function DashboardView({ 
-  summary, 
-  trends, 
-  activities, 
-  alerts, 
+export default function DashboardView({
+  summary,
+  trends,
+  activities,
+  alerts,
   onNavigateTab,
   onRefresh
 }) {
+  const kpis = [
+    {
+      label: 'Total Events',
+      value: summary?.total_events ?? '—',
+      detail: 'Monitored endpoints'
+    },
+    {
+      label: 'Correlated Alerts',
+      value: summary?.total_alerts ?? '—',
+      detail: 'Requiring triage',
+      accent: 'text-rose-400'
+    },
+    {
+      label: 'Open Incidents',
+      value: summary?.open_incidents ?? '—',
+      detail: 'Active investigation',
+      accent: 'text-amber-400'
+    },
+    {
+      label: 'Threats Mitigated',
+      value: summary?.threats_blocked ?? '—',
+      detail: 'Blocked & rate-limited',
+      accent: 'text-cyan-400'
+    }
+  ];
+
   return (
     <div className="space-y-6">
-      {/* Top SOC Status Header */}
-      <div className="pb-4 border-b border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-start space-x-3.5">
-          <div className="p-2.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
-            <Radio className="w-5 h-5" />
-          </div>
-          <div>
-            <h2 className="text-base font-semibold text-white flex items-center space-x-2">
-              <span>SOC Telemetry &amp; Threat Overview</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700">
-                LIVE
-              </span>
-            </h2>
-            <p className="text-xs text-slate-300 mt-0.5">
-              Continuous event ingestion, rule evaluation, and alert correlation.
-            </p>
-          </div>
+      {/* Page Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-neutral-800">
+        <div>
+          <h1 className="text-xl font-semibold tracking-tight text-white">
+            Security Overview
+          </h1>
+          <p className="text-xs text-neutral-400 mt-1">
+            Real-time event ingestion, rule evaluation, and alert correlation.
+          </p>
         </div>
 
-        <div className="flex items-center space-x-2 self-start md:self-auto">
-          <button
-            type="button"
-            onClick={() => onNavigateTab('logs')}
-            className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-mono font-medium transition-colors duration-150"
-          >
-            <span>INGEST LOG FILE</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => onNavigateTab('logs')}
+          className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-md bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-medium transition-colors duration-150 self-start sm:self-auto"
+        >
+          <span>Ingest Log File</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </button>
       </div>
 
-      {/* 4 Core Metric Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <MetricCard
-          title="Total Security Events"
-          value={summary?.total_events ?? '...'}
-          subtitle="Events recorded across monitored endpoints"
-          icon={Activity}
-          color="cyan"
-          change="+18.4%"
-          trend="up"
-        />
-        <MetricCard
-          title="Correlated Alerts"
-          value={summary?.total_alerts ?? '...'}
-          subtitle="Rule matches requiring triage"
-          icon={ShieldAlert}
-          color="rose"
-          change="+3 new"
-          trend="up"
-        />
-        <MetricCard
-          title="Open Incidents"
-          value={summary?.open_incidents ?? '...'}
-          subtitle="Under active investigation"
-          icon={AlertTriangle}
-          color="amber"
-          change="1 In Progress"
-          trend="up"
-        />
-        <MetricCard
-          title="Threats Mitigated"
-          value={summary?.threats_blocked ?? '...'}
-          subtitle="Packets dropped & IPs rate-limited"
-          icon={Ban}
-          color="emerald"
-          change="100% blocked"
-          trend="down"
-        />
+      {/* Unified 4-Column KPI Strip (No Floating Card Bloat or Fake Deltas) */}
+      <div className="rounded-lg bg-neutral-900 border border-neutral-800 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-neutral-800">
+        {kpis.map((kpi) => (
+          <div key={kpi.label} className="p-4 sm:p-5">
+            <span className="text-xs font-medium text-neutral-400 block">
+              {kpi.label}
+            </span>
+            <div className={`text-2xl font-semibold font-mono tabular-nums mt-1.5 ${kpi.accent || 'text-white'}`}>
+              {kpi.value}
+            </div>
+            <span className="text-[11px] text-neutral-400 mt-1 block">
+              {kpi.detail}
+            </span>
+          </div>
+        ))}
       </div>
 
       {/* Charts & Severity Split */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Event Volume Trend */}
-        <div className="lg:col-span-2 p-5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-4">
-          <div className="flex items-center justify-between">
+        <div className="lg:col-span-2 p-5 rounded-lg bg-neutral-900 border border-neutral-800 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-200 flex items-center space-x-2">
-                <TrendingUp className="w-4 h-4 text-cyan-400" />
-                <span>Security Event Volume &amp; Alert Frequency</span>
-              </h3>
-              <p className="text-[11px] text-slate-400">Timeline of incoming telemetry (Past 6 hours)</p>
+              <h2 className="text-sm font-medium text-white">
+                Event Volume &amp; Alert Frequency
+              </h2>
+              <p className="text-xs text-neutral-400">
+                Incoming telemetry over the past 6 hours
+              </p>
             </div>
-            <div className="flex items-center space-x-3 text-[11px] font-mono">
+            <div className="flex items-center space-x-4 text-xs text-neutral-300">
               <span className="flex items-center space-x-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
-                <span className="text-slate-300">Events</span>
+                <span className="w-2 h-2 rounded-full bg-cyan-400" />
+                <span>Events</span>
               </span>
               <span className="flex items-center space-x-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                <span className="text-slate-300">Failed Logins</span>
+                <span className="w-2 h-2 rounded-full bg-amber-400" />
+                <span>Failed Logins</span>
               </span>
               <span className="flex items-center space-x-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
-                <span className="text-slate-300">Alerts</span>
+                <span className="w-2 h-2 rounded-full bg-rose-400" />
+                <span>Alerts</span>
               </span>
             </div>
           </div>
           <EventVolumeChart data={trends} />
         </div>
 
-        {/* Severity Distribution */}
-        <div className="p-5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-4">
+        <div className="p-5 rounded-lg bg-neutral-900 border border-neutral-800 space-y-4">
           <div>
-            <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-200 flex items-center space-x-2">
-              <Flame className="w-4 h-4 text-rose-400" />
-              <span>Severity Breakdown</span>
-            </h3>
-            <p className="text-[11px] text-slate-400">Categorization by threat impact rating</p>
+            <h2 className="text-sm font-medium text-white">
+              Severity Breakdown
+            </h2>
+            <p className="text-xs text-neutral-400">
+              Distribution by threat impact rating
+            </p>
           </div>
           <SeverityDistribution severity={summary?.severity_distribution} />
         </div>
       </div>
 
-      {/* Alerts Feed and Recent Activity Grid */}
+      {/* Alerts Queue & Event Stream */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Active Alerts Feed */}
-        <div className="p-5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-4">
+        <div className="p-5 rounded-lg bg-neutral-900 border border-neutral-800 space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-200 flex items-center space-x-2">
-                <ShieldAlert className="w-4 h-4 text-amber-400" />
-                <span>Active Alerts Queue</span>
-              </h3>
-              <p className="text-[11px] text-slate-400">Prioritized triage pipeline</p>
+              <h2 className="text-sm font-medium text-white">
+                Active Alerts
+              </h2>
+              <p className="text-xs text-neutral-400">
+                Prioritized triage queue
+              </p>
             </div>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
-              {alerts.length} ALERTS
+            <span className="text-xs font-mono tabular-nums text-neutral-400">
+              {alerts.length} total
             </span>
           </div>
           <AlertsList alerts={alerts} onAlertUpdated={onRefresh} onNavigateTab={onNavigateTab} />
         </div>
 
-        {/* Real-time Activity Stream */}
-        <div className="lg:col-span-2 p-5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-4">
+        <div className="lg:col-span-2 p-5 rounded-lg bg-neutral-900 border border-neutral-800 space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-200 flex items-center space-x-2">
-                <Layers className="w-4 h-4 text-cyan-400" />
-                <span>Live Security Event Stream</span>
-              </h3>
-              <p className="text-[11px] text-slate-400">Real-time parsed audit and authentication events</p>
+              <h2 className="text-sm font-medium text-white">
+                Recent Event Stream
+              </h2>
+              <p className="text-xs text-neutral-400">
+                Parsed audit and authentication telemetry
+              </p>
             </div>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
-              {activities.length} LOGS
+            <span className="text-xs font-mono tabular-nums text-neutral-400">
+              {activities.length} events
             </span>
           </div>
           <RecentActivityTable activities={activities} />
