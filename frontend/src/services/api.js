@@ -241,3 +241,90 @@ export async function fetchAIAnalystStatus() {
   if (!res.ok) throw new Error('Failed to fetch AI Analyst status');
   return await res.json();
 }
+
+// ----------------- MODULE 5: INCIDENT MANAGEMENT API -----------------
+
+export async function fetchIncidents({ page = 1, limit = 50, status = 'ALL', severity = 'ALL', search = '' } = {}) {
+  const params = new URLSearchParams({
+    page: page.toString(),
+    limit: limit.toString()
+  });
+  if (status && status !== 'ALL') params.append('status', status);
+  if (severity && severity !== 'ALL') params.append('severity', severity);
+  if (search) params.append('search', search);
+
+  const res = await fetch(`${BASE_URL}/api/v1/incidents?${params.toString()}`);
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: 'Failed to fetch incidents' } }));
+    throw new Error(err.error?.message || err.detail || 'Failed to fetch incidents');
+  }
+  return await res.json();
+}
+
+export async function fetchIncidentSummary() {
+  const res = await fetch(`${BASE_URL}/api/v1/incidents/summary`);
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: 'Failed to fetch incident summary' } }));
+    throw new Error(err.error?.message || err.detail || 'Failed to fetch incident summary');
+  }
+  return await res.json();
+}
+
+export async function fetchIncidentById(incidentId) {
+  const res = await fetch(`${BASE_URL}/api/v1/incidents/${incidentId}`);
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: `Failed to fetch incident ${incidentId}` } }));
+    throw new Error(err.error?.message || err.detail || `Failed to fetch incident ${incidentId}`);
+  }
+  return await res.json();
+}
+
+export async function createIncident(data) {
+  const res = await fetch(`${BASE_URL}/api/v1/incidents`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: 'Failed to create incident' } }));
+    throw new Error(err.error?.message || err.detail || 'Failed to create incident');
+  }
+  return await res.json();
+}
+
+export async function promoteAlertToIncident(payload) {
+  const res = await fetch(`${BASE_URL}/api/v1/incidents/promote-alert`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: 'Failed to promote alert to incident' } }));
+    throw new Error(err.error?.message || err.detail || 'Failed to promote alert to incident');
+  }
+  return await res.json();
+}
+
+export async function updateIncident(incidentId, updateData) {
+  const res = await fetch(`${BASE_URL}/api/v1/incidents/${incidentId}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(updateData)
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: `Failed to update incident ${incidentId}` } }));
+    throw new Error(err.error?.message || err.detail || `Failed to update incident ${incidentId}`);
+  }
+  return await res.json();
+}
+
+export async function deleteIncident(incidentId) {
+  const res = await fetch(`${BASE_URL}/api/v1/incidents/${incidentId}`, {
+    method: 'DELETE'
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: `Failed to delete incident ${incidentId}` } }));
+    throw new Error(err.error?.message || err.detail || `Failed to delete incident ${incidentId}`);
+  }
+  return await res.json();
+}

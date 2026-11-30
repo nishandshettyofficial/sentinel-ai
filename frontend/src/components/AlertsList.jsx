@@ -13,14 +13,26 @@ import {
   Eye,
   X,
   FileCode2,
-  ExternalLink
+  ExternalLink,
+  ShieldAlert,
+  Loader2,
+  ArrowRight
 } from 'lucide-react';
-import { updateAlertStatus } from '../services/api';
+import { updateAlertStatus, promoteAlertToIncident } from '../services/api';
 
-export default function AlertsList({ alerts = [], onAlertUpdated }) {
+export default function AlertsList({ alerts = [], onAlertUpdated, onNavigateTab }) {
   const [selectedAlert, setSelectedAlert] = useState(null);
   const [severityFilter, setSeverityFilter] = useState('ALL');
   const [isUpdating, setIsUpdating] = useState(false);
+  const [isPromoting, setIsPromoting] = useState(false);
+  const [showPromoteForm, setShowPromoteForm] = useState(false);
+  const [promotedIncident, setPromotedIncident] = useState(null);
+  const [promotionError, setPromotionError] = useState('');
+  const [promoteForm, setPromoteForm] = useState({
+    assigned_analyst: 'Security Lead',
+    severity_override: '',
+    summary_override: ''
+  });
 
   const getSeverityStyle = (sev) => {
     switch (sev) {
@@ -64,6 +76,42 @@ export default function AlertsList({ alerts = [], onAlertUpdated }) {
       console.error('Failed to update alert triage status:', err);
     } finally {
       setIsUpdating(false);
+    }
+  };
+
+  const handleOpenPromote = (alert) => {
+    setSelectedAlert(alert);
+    setPromotedIncident(null);
+    setPromotionError('');
+    setPromoteForm({
+      assigned_analyst: 'Security Lead',
+      severity_override: alert.severity || 'MEDIUM',
+      summary_override: alert.description || `Escalated alert: ${alert.title}`
+    });
+    setShowPromoteForm(true);
+  };
+
+  const handleExecutePromote = async () => {
+    if (!selectedAlert) return;
+    setIsPromoting(true);
+    setPromotionError('');
+    try {
+      const incident = await promoteAlertToIncident({
+        alert_id: selectedAlert.id,
+        assigned_analyst: promoteForm.assigned_analyst,
+        severity_override: promoteForm.severity_override,
+        summary_override: promoteForm.summary_override
+      });
+      setPromotedIncident(incident);
+      setShowPromoteForm(false);
+      setSelectedAlert(prev => prev ? { ...prev, status: 'INVESTIGATING' } : null);
+      if (onAlertUpdated) {
+        onAlertUpdated();
+      }
+    } catch (err) {
+      setPromotionError(err.message || 'Failed to promote alert to incident');
+    } finally {
+      setIsPromoting(false);
     }
   };
 
@@ -150,6 +198,18 @@ export default function AlertsList({ alerts = [], onAlertUpdated }) {
                     <Clock className="w-3 h-3" />
                     <span>{new Date(alert.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                   </div>
+                  <button
+                    type="button"
+                    title="Promote to Incident"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleOpenPromote(alert);
+                    }}
+                    className="px-2 py-0.5 rounded bg-rose-950/50 hover:bg-rose-900/80 border border-rose-500/30 text-rose-300 hover:text-white transition flex items-center space-x-1 text-[10px] font-mono"
+                  >
+                    <ShieldAlert className="w-3 h-3 text-rose-400" />
+                    <span className="hidden sm:inline">Promote</span>
+                  </button>
                   <Eye className="w-3.5 h-3.5 text-slate-500 group-hover:text-cyan-400 transition" />
                 </div>
               </div>
@@ -181,12 +241,135 @@ export default function AlertsList({ alerts = [], onAlertUpdated }) {
                 </h3>
               </div>
               <button 
-                onClick={() => setSelectedAlert(null)}
+                onClick={() => {
+                  setSelectedAlert(null);
+                  setShowPromoteForm(false);
+                  setPromotedIncident(null);
+                  setPromotionError('');
+                }}
                 className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
+
+            {/* Promoted Incident Success Notice */}
+            {promotedIncident && (
+              <div className="p-3.5 rounded-xl bg-emerald-950/40 border border-emerald-500/50 text-emerald-200 flex items-center justify-between gap-3">
+                <div className="flex items-center space-x-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <div>
+                    <p className="font-bold text-xs text-white">Escalated to Security Incident #{promotedIncident.id}</p>
+                    <p className="text-[11px] text-emerald-300/90">{promotedIncident.title} • Severity: {promotedIncident.severity}</p>
+                  </div>
+                </div>
+                {onNavigateTab && (
+                  <button
+                    onClick={() => {
+                      setSelectedAlert(null);
+                      setShowPromoteForm(false);
+                      setPromotedIncident(null);
+                      onNavigateTab('incidents');
+                    }}
+                    className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-[11px] font-bold flex items-center space-x-1.5 transition shrink-0"
+                  >
+                    <span>View in Incidents</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            )}
+
+            {/* Promote to Incident Form */}
+            {showPromoteForm && (
+              <div className="p-4 rounded-xl bg-slate-950/90 border border-rose-500/40 space-y-3">
+                <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+                  <h4 className="text-xs font-bold text-rose-300 font-mono flex items-center space-x-2">
+                    <ShieldAlert className="w-4 h-4 text-rose-400" />
+                    <span>PROMOTE ALERT TO SECURITY INCIDENT (SEV 1 - 4)</span>
+                  </h4>
+                  <button 
+                    type="button"
+                    onClick={() => setShowPromoteForm(false)}
+                    className="text-slate-400 hover:text-slate-200 text-xs font-mono"
+                  >
+                    Cancel
+                  </button>
+                </div>
+
+                {promotionError && (
+                  <div className="p-2.5 rounded-lg bg-rose-950/80 border border-rose-500/50 text-rose-300 text-[11px] font-mono">
+                    {promotionError}
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div>
+                    <label className="block text-[10px] font-mono text-slate-400 mb-1 uppercase">Incident Severity</label>
+                    <select
+                      value={promoteForm.severity_override}
+                      onChange={(e) => setPromoteForm({ ...promoteForm, severity_override: e.target.value })}
+                      className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-rose-500 font-mono"
+                    >
+                      <option value="CRITICAL">CRITICAL (Immediate Containment)</option>
+                      <option value="HIGH">HIGH (Urgent Investigation)</option>
+                      <option value="MEDIUM">MEDIUM (Standard Escalation)</option>
+                      <option value="LOW">LOW (Informational Incident)</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-mono text-slate-400 mb-1 uppercase">Assigned SOC Lead</label>
+                    <input
+                      type="text"
+                      value={promoteForm.assigned_analyst}
+                      onChange={(e) => setPromoteForm({ ...promoteForm, assigned_analyst: e.target.value })}
+                      className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-rose-500 font-mono"
+                      placeholder="e.g. Lead Analyst, SecOps Team"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[10px] font-mono text-slate-400 mb-1 uppercase">Incident Executive Brief / Summary</label>
+                  <textarea
+                    rows={2}
+                    value={promoteForm.summary_override}
+                    onChange={(e) => setPromoteForm({ ...promoteForm, summary_override: e.target.value })}
+                    className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-rose-500"
+                    placeholder="Brief description of incident context and immediate escalation reason..."
+                  />
+                </div>
+
+                <div className="flex justify-end space-x-2 pt-1 border-t border-slate-800/80">
+                  <button
+                    type="button"
+                    onClick={() => setShowPromoteForm(false)}
+                    className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-300 transition"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isPromoting}
+                    onClick={handleExecutePromote}
+                    className="px-4 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-mono text-xs font-bold transition flex items-center space-x-1.5 shadow-lg shadow-rose-950"
+                  >
+                    {isPromoting ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <span>Escalating Alert...</span>
+                      </>
+                    ) : (
+                      <>
+                        <ShieldAlert className="w-3.5 h-3.5" />
+                        <span>Confirm Incident Promotion</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+            )}
 
             {/* Non-Definitive Anomaly Warning Banner */}
             <div className="p-3.5 rounded-xl bg-amber-950/30 border border-amber-500/40 text-amber-200 text-[11px] leading-relaxed flex items-start space-x-3">
@@ -266,10 +449,31 @@ export default function AlertsList({ alerts = [], onAlertUpdated }) {
 
             {/* Triage Status Actions */}
             <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
-              <span className="text-[11px] font-mono text-slate-400">
-                Change Status:
-              </span>
               <div className="flex items-center space-x-2">
+                <button
+                  type="button"
+                  disabled={isUpdating || isPromoting}
+                  onClick={() => {
+                    setShowPromoteForm(prev => !prev);
+                    setPromotedIncident(null);
+                    setPromotionError('');
+                    setPromoteForm({
+                      assigned_analyst: 'Security Lead',
+                      severity_override: selectedAlert.severity || 'MEDIUM',
+                      summary_override: selectedAlert.description || `Escalated alert: ${selectedAlert.title}`
+                    });
+                  }}
+                  className="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-500/40 transition flex items-center space-x-1.5 shadow-sm shadow-rose-950"
+                >
+                  <ShieldAlert className="w-3.5 h-3.5 text-rose-400" />
+                  <span>Promote to Incident</span>
+                </button>
+              </div>
+
+              <div className="flex items-center space-x-2">
+                <span className="text-[11px] font-mono text-slate-400 mr-1">
+                  Status:
+                </span>
                 <button
                   disabled={isUpdating}
                   onClick={() => handleStatusChange(selectedAlert.id, 'INVESTIGATING')}

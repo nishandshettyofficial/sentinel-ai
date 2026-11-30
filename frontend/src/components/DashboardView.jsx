@@ -155,7 +155,7 @@ export default function DashboardView({
               {alerts.length} ALERTS
             </span>
           </div>
-          <AlertsList alerts={alerts} onAlertUpdated={onRefresh} />
+          <AlertsList alerts={alerts} onAlertUpdated={onRefresh} onNavigateTab={onNavigateTab} />
         </div>
 
         {/* Real-time Activity Stream */}
