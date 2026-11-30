@@ -47,7 +47,7 @@ export default function DashboardView({
           <h1 className="text-xl font-semibold tracking-tight text-white">
             Security Overview
           </h1>
-          <p className="text-xs text-neutral-400 mt-1">
+          <p className="text-xs text-neutral-300 mt-1">
             Real-time event ingestion, rule evaluation, and alert correlation.
           </p>
         </div>
@@ -77,13 +77,13 @@ export default function DashboardView({
       <div className="rounded-lg bg-neutral-900 border border-neutral-800 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-neutral-800">
         {kpis.map((kpi) => (
           <div key={kpi.label} className="p-4 sm:p-5">
-            <span className="text-xs font-medium text-neutral-400 block">
+            <span className="text-xs font-medium text-neutral-300 block">
               {kpi.label}
             </span>
             <div className={`text-2xl font-semibold font-mono tabular-nums mt-1.5 ${kpi.accent || 'text-white'}`}>
               {kpi.value}
             </div>
-            <span className="text-[11px] text-neutral-400 mt-1 block">
+            <span className="text-[11px] text-neutral-300 mt-1 block">
               {kpi.detail}
             </span>
           </div>
@@ -91,7 +91,7 @@ export default function DashboardView({
       </div>
 
       {/* Telemetry Surface (Integrated Panel) */}
-      <section className="rounded-xl border border-neutral-800 bg-neutral-900/80 overflow-hidden">
+      <section className="rounded-xl border border-neutral-800 bg-neutral-900 overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-neutral-800">
           <div className="lg:col-span-2 p-6 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -99,7 +99,7 @@ export default function DashboardView({
                 <h2 className="text-sm font-medium text-white">
                   Event Volume &amp; Alert Frequency
                 </h2>
-                <p className="text-xs text-neutral-400">
+                <p className="text-xs text-neutral-300">
                   Incoming telemetry over the past 6 hours
                 </p>
               </div>
@@ -121,12 +121,12 @@ export default function DashboardView({
             <EventVolumeChart data={trends} />
           </div>
 
-          <div className="p-6 space-y-4 bg-neutral-950/40">
+          <div className="p-6 space-y-4 bg-neutral-950">
             <div>
               <h2 className="text-sm font-medium text-white">
                 Severity Breakdown
               </h2>
-              <p className="text-xs text-neutral-400">
+              <p className="text-xs text-neutral-300">
                 Distribution by threat impact rating
               </p>
             </div>
@@ -137,34 +137,34 @@ export default function DashboardView({
 
       {/* Activity & Prioritized Triage Split */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="p-5 rounded-xl bg-neutral-900 border border-neutral-800/80 space-y-4">
+        <div className="p-5 rounded-xl bg-neutral-900 border border-neutral-800 space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-sm font-medium text-white">
                 Active Alerts
               </h2>
-              <p className="text-xs text-neutral-400">
+              <p className="text-xs text-neutral-300">
                 Prioritized triage queue
               </p>
             </div>
-            <span className="text-xs font-mono tabular-nums text-neutral-400">
+            <span className="text-xs font-mono tabular-nums text-neutral-300">
               {alerts.length} total
             </span>
           </div>
           <AlertsList alerts={alerts} onAlertUpdated={onRefresh} onNavigateTab={onNavigateTab} />
         </div>
 
-        <div className="lg:col-span-2 p-5 rounded-xl bg-neutral-900/60 border border-neutral-800 space-y-4">
+        <div className="lg:col-span-2 p-5 rounded-xl bg-neutral-900 border border-neutral-800 space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-sm font-medium text-white">
                 Recent Event Stream
               </h2>
-              <p className="text-xs text-neutral-400">
+              <p className="text-xs text-neutral-300">
                 Parsed audit and authentication telemetry
               </p>
             </div>
-            <span className="text-xs font-mono tabular-nums text-neutral-400">
+            <span className="text-xs font-mono tabular-nums text-neutral-300">
               {activities.length} events
             </span>
           </div>

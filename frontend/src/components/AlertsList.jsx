@@ -147,7 +147,7 @@ export default function AlertsList({ alerts = [], onAlertUpdated, onNavigateTab 
 
       {filteredAlerts.length === 0 ? (
         <div className="py-10 text-center text-xs text-neutral-400">
-          No alerts matching filter.
+          No alerts.
         </div>
       ) : (
         <div className="divide-y divide-neutral-800 max-h-[460px] overflow-y-auto">
@@ -378,7 +378,7 @@ export default function AlertsList({ alerts = [], onAlertUpdated, onNavigateTab 
               <Info className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold text-amber-300 uppercase tracking-wide text-[10px] font-mono mb-0.5">
-                  Unconfirmed Behavioral Anomaly • SOC Triage Required
+                  Anomaly Notice
                 </p>
                 <p className="text-neutral-300">
                   {selectedAlert.evidence?.disclaimer || "Alert represents a detected behavioral anomaly and must be investigated before confirming as malicious."}
@@ -408,8 +408,8 @@ export default function AlertsList({ alerts = [], onAlertUpdated, onNavigateTab 
 
             {/* Description */}
             <div className="p-3.5 rounded-xl bg-neutral-950/60 border border-neutral-800 space-y-1">
-              <span className="text-neutral-200 font-mono text-[10px] font-bold uppercase tracking-wider">
-                Observation Narrative
+              <span className="text-white font-mono text-[10px] font-bold uppercase tracking-wider">
+                Narrative
               </span>
               <p className="text-xs text-neutral-100 leading-relaxed">
                 {selectedAlert.description}
@@ -421,7 +421,7 @@ export default function AlertsList({ alerts = [], onAlertUpdated, onNavigateTab 
               <div className="p-3.5 rounded-xl bg-neutral-950/80 border border-neutral-800 space-y-2">
                 <span className="text-cyan-400 font-mono text-[10px] font-bold uppercase tracking-wider flex items-center space-x-1.5">
                   <FileCode2 className="w-3.5 h-3.5" />
-                  <span>Forensic Telemetry Evidence</span>
+                  <span>Evidence</span>
                 </span>
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] font-mono">
@@ -468,7 +468,7 @@ export default function AlertsList({ alerts = [], onAlertUpdated, onNavigateTab 
                   className="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-500/40 transition-colors duration-150 flex items-center space-x-1.5"
                 >
                   <ShieldAlert className="w-3.5 h-3.5 text-rose-400" />
-                  <span>Promote to Incident</span>
+                  <span>Promote</span>
                 </button>
               </div>
 

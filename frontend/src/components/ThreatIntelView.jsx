@@ -107,20 +107,20 @@ export default function ThreatIntelView({ onNavigateToLogs }) {
           <h1 className="text-xl font-semibold text-white tracking-tight">
             Threat Intelligence
           </h1>
-          <p className="text-xs text-neutral-300 mt-1">
-            Query external reputation feeds and cross-reference internal telemetry.
+          <p className="text-xs text-neutral-400 mt-1">
+            Query reputation feeds and cross-reference telemetry.
           </p>
         </div>
 
         {/* Threat Provider Readiness */}
         <div className="flex flex-wrap items-center gap-4 text-xs text-neutral-300">
           <span className="flex items-center space-x-1.5">
-            <span className={`w-1.5 h-1.5 rounded-full ${providerStatus?.virustotal?.configured ? 'bg-cyan-400' : 'bg-neutral-400'}`} />
-            <span>VirusTotal: {providerStatus?.virustotal?.configured ? 'Connected' : 'Fallback'}</span>
+            <span className={`w-1.5 h-1.5 rounded-full ${providerStatus?.virustotal?.configured ? 'bg-cyan-400' : 'bg-neutral-500'}`} />
+            <span>VT: {providerStatus?.virustotal?.configured ? 'Online' : 'Fallback'}</span>
           </span>
           <span className="flex items-center space-x-1.5">
-            <span className={`w-1.5 h-1.5 rounded-full ${providerStatus?.abuseipdb?.configured ? 'bg-cyan-400' : 'bg-neutral-400'}`} />
-            <span>AbuseIPDB: {providerStatus?.abuseipdb?.configured ? 'Connected' : 'Fallback'}</span>
+            <span className={`w-1.5 h-1.5 rounded-full ${providerStatus?.abuseipdb?.configured ? 'bg-cyan-400' : 'bg-neutral-500'}`} />
+            <span>AbuseIPDB: {providerStatus?.abuseipdb?.configured ? 'Online' : 'Fallback'}</span>
           </span>
         </div>
       </div>
@@ -134,7 +134,7 @@ export default function ThreatIntelView({ onNavigateToLogs }) {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Enter IP address or domain (e.g. 185.220.101.45, 1[.]1[.]1[.]1, evil-c2.top)..."
+              placeholder="IP address or domain (185.220.101.45, evil-c2.top)..."
               className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-neutral-950 border border-neutral-800 text-xs font-mono text-neutral-200 placeholder-neutral-400 focus:outline-none focus:border-cyan-500 transition-colors duration-150"
             />
           </div>
@@ -146,12 +146,12 @@ export default function ThreatIntelView({ onNavigateToLogs }) {
             {isLoading ? (
               <>
                 <RefreshCw className="w-3.5 h-3.5" />
-                <span>QUERYING FEEDS...</span>
+                <span>QUERYING...</span>
               </>
             ) : (
               <>
                 <FileSearch className="w-3.5 h-3.5" />
-                <span>INVESTIGATE INDICATOR</span>
+                <span>INVESTIGATE</span>
               </>
             )}
           </button>
@@ -160,7 +160,7 @@ export default function ThreatIntelView({ onNavigateToLogs }) {
         {/* Sample Indicator Chips */}
         <div className="pt-2 border-t border-neutral-800 space-y-2">
           <div className="flex items-center justify-between text-[11px] font-mono">
-            <span className="text-neutral-400 uppercase tracking-wider text-[10px]">Quick Test Indicators:</span>
+            <span className="text-neutral-400 uppercase tracking-wider text-[10px]">Samples:</span>
             {searchHistory.length > 0 && (
               <span className="text-neutral-400 text-[10px]">
                 History: {searchHistory.slice(0, 3).join(', ')}
@@ -263,8 +263,8 @@ export default function ThreatIntelView({ onNavigateToLogs }) {
               <div className="p-3 rounded-xl bg-neutral-900 border border-neutral-800 text-[11px] font-mono text-neutral-300 flex items-start space-x-2">
                 <HelpCircle className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
                 <div>
-                  <b className="text-cyan-300 block mb-0.5">UNKNOWN / UNRATED INDICATOR NOTICE:</b>
-                  This indicator was not found in active abuse blocklists or malicious feed signatures. Sentinel AI explicitly distinguishes unrated indicators from confirmed benign entities. Continue passive telemetry observation.
+                  <b className="text-cyan-300 block mb-0.5">UNRATED INDICATOR:</b>
+                  Not found in abuse feeds. Distinct from confirmed benign entities.
                 </div>
               </div>
             )}
@@ -288,10 +288,10 @@ export default function ThreatIntelView({ onNavigateToLogs }) {
           </div>
 
           {/* 3 Core Intelligence Cards: AbuseIPDB, VirusTotal, Internal SOC */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="rounded-xl border border-neutral-800 bg-neutral-900 divide-y md:divide-y-0 md:divide-x divide-neutral-800 grid grid-cols-1 md:grid-cols-3 overflow-hidden">
             
             {/* Source 1: AbuseIPDB */}
-            <div className="p-4 rounded-xl bg-neutral-900/90 border border-neutral-800 flex flex-col justify-between space-y-3">
+            <div className="p-4 flex flex-col justify-between space-y-3">
               <div className="space-y-2">
                 <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
                   <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-200 flex items-center space-x-1.5">
@@ -329,8 +329,8 @@ export default function ThreatIntelView({ onNavigateToLogs }) {
                 ) : (
                   <div className="p-6 text-center text-[11px] font-mono text-neutral-400">
                     {report.indicator_type === 'DOMAIN' 
-                      ? 'AbuseIPDB queries apply specifically to IPv4/IPv6 addresses.' 
-                      : 'No AbuseIPDB record available for this private/internal range.'}
+                      ? 'IPv4/IPv6 only.' 
+                      : 'No records for private range.'}
                   </div>
                 )}
               </div>
@@ -343,7 +343,7 @@ export default function ThreatIntelView({ onNavigateToLogs }) {
             </div>
 
             {/* Source 2: VirusTotal */}
-            <div className="p-4 rounded-xl bg-neutral-900/90 border border-neutral-800 flex flex-col justify-between space-y-3">
+            <div className="p-4 flex flex-col justify-between space-y-3">
               <div className="space-y-2">
                 <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
                   <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-200 flex items-center space-x-1.5">
@@ -380,7 +380,7 @@ export default function ThreatIntelView({ onNavigateToLogs }) {
                   </div>
                 ) : (
                   <div className="p-6 text-center text-[11px] font-mono text-neutral-400">
-                    VirusTotal data unavailable for RFC1918 private subnets.
+                    Unavailable for private subnets.
                   </div>
                 )}
               </div>
@@ -397,7 +397,7 @@ export default function ThreatIntelView({ onNavigateToLogs }) {
             </div>
 
             {/* Source 3: Sentinel AI Internal SOC Telemetry Correlation */}
-            <div className="p-4 rounded-xl bg-neutral-900/90 border border-neutral-800 flex flex-col justify-between space-y-3">
+            <div className="p-4 flex flex-col justify-between space-y-3">
               <div className="space-y-2">
                 <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
                   <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-200 flex items-center space-x-1.5">

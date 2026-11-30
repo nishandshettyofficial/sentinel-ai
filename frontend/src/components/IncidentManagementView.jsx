@@ -406,9 +406,6 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
           <h1 className="text-xl font-semibold text-white tracking-tight">
             Incident Response
           </h1>
-          <p className="text-xs text-neutral-300 mt-1">
-            Orchestrate incident lifecycle, forensic investigations, and remediation workflows.
-          </p>
         </div>
 
         <div className="flex items-center space-x-2">
@@ -436,7 +433,7 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
       {/* Unified 6-Column Metrics Strip */}
       <div className="rounded-lg bg-neutral-900 border border-neutral-800 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y lg:divide-y-0 lg:divide-x divide-neutral-800">
         <div className="p-4">
-          <span className="text-xs font-medium text-neutral-300 block">Total Cases</span>
+          <span className="text-xs font-medium text-neutral-300 block">Total</span>
           <span className="text-2xl font-semibold font-mono tabular-nums text-white mt-1 block">{metrics.total}</span>
         </div>
         <div className="p-4">
@@ -456,19 +453,19 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
           <span className="text-2xl font-semibold font-mono tabular-nums text-neutral-100 mt-1 block">{metrics.resolved}</span>
         </div>
         <div className="p-4">
-          <span className="text-xs font-medium text-neutral-300 block">Sev 1 Critical</span>
+          <span className="text-xs font-medium text-neutral-300 block">Critical</span>
           <span className="text-2xl font-semibold font-mono tabular-nums text-rose-400 mt-1 block">{metrics.critical}</span>
         </div>
       </div>
 
       {/* Control Bar: Search, Filters & View Toggle */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3.5 rounded-xl bg-neutral-900/90 border border-neutral-800">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3 rounded-lg bg-neutral-900 border border-neutral-800">
         <div className="flex flex-1 items-center space-x-3 w-full sm:w-auto">
           <div className="relative flex-1 max-w-md">
             <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-2.5" />
             <input
               type="text"
-              placeholder="Search by ID, title, analyst, or summary..."
+              placeholder="Search..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full bg-neutral-950 border border-neutral-800 rounded-lg pl-9 pr-3 py-1.5 text-xs text-neutral-200 placeholder-neutral-400 focus:outline-none focus:border-cyan-500/50 font-mono transition-colors duration-150"
@@ -485,7 +482,6 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
           </div>
 
           <div className="flex items-center space-x-1 border-l border-neutral-800 pl-3">
-            <span className="text-[10px] font-mono text-neutral-400 uppercase mr-1 hidden sm:inline">Severity:</span>
             {['ALL', 'CRITICAL', 'HIGH', 'MEDIUM', 'LOW'].map((sev) => (
               <button
                 type="button"
@@ -516,7 +512,6 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
               title="Kanban Pipeline View"
             >
               <Kanban className="w-3.5 h-3.5" />
-              <span className="text-[10px] font-mono hidden md:inline">Pipeline</span>
             </button>
             <button
               type="button"
@@ -529,7 +524,6 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
               title="Table View"
             >
               <Table className="w-3.5 h-3.5" />
-              <span className="text-[10px] font-mono hidden md:inline">Table</span>
             </button>
           </div>
         </div>
@@ -537,7 +531,7 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
 
       {/* Error state */}
       {errorMessage && (
-        <div className="p-4 rounded-xl bg-rose-950/40 border border-rose-500/40 text-rose-300 text-xs font-mono flex items-center justify-between">
+        <div className="p-3 rounded-lg bg-rose-950/40 border border-rose-500/40 text-rose-300 text-xs font-mono flex items-center justify-between">
           <div className="flex items-center space-x-2">
             <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
             <span>{errorMessage}</span>
@@ -556,14 +550,14 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
       {isLoading ? (
         <div className="p-16 text-center space-y-3 font-mono text-neutral-300">
           <Loader2 className="w-6 h-6 text-cyan-400 mx-auto" />
-          <p className="text-xs">Loading incident management telemetry...</p>
+          <p className="text-xs">Loading...</p>
         </div>
       ) : filteredIncidents.length === 0 ? (
-        <div className="p-12 text-center rounded-2xl bg-neutral-900/60 border border-dashed border-neutral-800 space-y-3">
-          <ShieldAlert className="w-8 h-8 text-neutral-300 mx-auto" />
-          <h4 className="text-sm font-bold text-neutral-100 font-mono">No Security Incidents Found</h4>
-          <p className="text-xs text-neutral-300 max-w-md mx-auto font-mono">
-            No incidents currently match your filter criteria. Create a new incident or promote an alert from the Active Alerts Queue.
+        <div className="p-12 text-center rounded-2xl bg-neutral-900 border border-dashed border-neutral-800 space-y-3">
+          <ShieldAlert className="w-8 h-8 text-cyan-400 mx-auto" />
+          <h4 className="text-sm font-bold text-white font-mono">No Incidents</h4>
+          <p className="text-xs text-neutral-100 max-w-md mx-auto font-mono">
+            No records.
           </p>
           <button
             type="button"
@@ -571,7 +565,7 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
             className="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-cyan-300 text-xs font-mono border border-neutral-700 transition-colors duration-150 inline-flex items-center space-x-1.5"
           >
             <Plus className="w-3.5 h-3.5" />
-            <span>Create New Incident</span>
+            <span>New Incident</span>
           </button>
         </div>
       ) : viewMode === 'kanban' ? (
@@ -583,13 +577,13 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
             return (
               <div 
                 key={stage.key} 
-                className="bg-neutral-900/50 border border-neutral-800/90 rounded-2xl p-3 flex flex-col space-y-3 min-h-[500px]"
+                className="bg-neutral-900 border border-neutral-800 rounded-2xl p-3 flex flex-col space-y-3 min-h-[500px]"
               >
                 {/* Stage Header */}
                 <div className="flex items-center justify-between pb-2 border-b border-neutral-800/80">
                   <div className="flex items-center space-x-2">
                     <span className={`w-2 h-2 rounded-full ${stage.dot}`}></span>
-                    <span className="text-xs font-mono font-bold text-neutral-200 tracking-wide">
+                    <span className="text-xs font-mono font-bold text-white tracking-wide">
                       {stage.label}
                     </span>
                   </div>
@@ -601,8 +595,8 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
                 {/* Cards Container */}
                 <div className="space-y-3 flex-1 overflow-y-auto max-h-[700px] pr-0.5">
                   {columnIncidents.length === 0 ? (
-                    <div className="py-10 text-center text-[10px] font-mono text-neutral-300 border border-dashed border-neutral-800 rounded-xl">
-                      NO CASES IN STAGE
+                    <div className="py-10 text-center text-[10px] font-mono text-neutral-100 border border-dashed border-neutral-800 rounded-lg">
+                      EMPTY
                     </div>
                   ) : (
                     columnIncidents.map((inc) => {
@@ -615,7 +609,7 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
                       return (
                         <div
                           key={inc.id}
-                          className="p-3.5 rounded-xl bg-neutral-950/80 border border-neutral-800 hover:border-neutral-700 hover:bg-neutral-900/90 transition-colors duration-150 flex flex-col justify-between space-y-3 group"
+                          className="p-3.5 rounded-xl bg-neutral-950 border border-neutral-800 hover:border-neutral-700 hover:bg-neutral-900 transition-colors duration-150 flex flex-col justify-between space-y-3 group"
                         >
                           {/* Card Header: Severity & ID */}
                           <div className="flex items-start justify-between gap-2">
@@ -627,7 +621,7 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
                                 INC-{inc.id}
                               </span>
                             </div>
-                            <span className="text-[9px] font-mono text-neutral-400">
+                            <span className="text-[9px] font-mono text-neutral-300">
                               {new Date(inc.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                             </span>
                           </div>
@@ -637,12 +631,12 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
                             <button
                               type="button"
                               onClick={() => handleSelectIncident(inc)}
-                              className="text-left text-xs font-semibold text-neutral-100 hover:text-cyan-300 transition-colors duration-150 line-clamp-2 leading-snug"
+                              className="text-left text-xs font-semibold text-white hover:text-cyan-300 transition-colors duration-150 line-clamp-2 leading-snug"
                             >
                               {inc.title}
                             </button>
                             {inc.summary && (
-                              <p className="text-[11px] text-neutral-400 mt-1 line-clamp-2 leading-relaxed">
+                              <p className="text-[11px] text-neutral-200 mt-1 line-clamp-2 leading-relaxed">
                                 {inc.summary}
                               </p>
                             )}
@@ -650,9 +644,9 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
 
                           {/* Analyst & Progress Indicators */}
                           <div className="pt-2 border-t border-neutral-800/80 space-y-2 text-[10px] font-mono">
-                            <div className="flex items-center justify-between text-neutral-400">
-                              <span className="flex items-center space-x-1 text-neutral-300 truncate max-w-[140px]">
-                                <User className="w-3 h-3 text-neutral-400 shrink-0" />
+                            <div className="flex items-center justify-between text-neutral-300">
+                              <span className="flex items-center space-x-1 text-neutral-200 truncate max-w-[140px]">
+                                <User className="w-3 h-3 text-neutral-300 shrink-0" />
                                 <span className="truncate">{inc.assigned_analyst || 'SecOps Lead'}</span>
                               </span>
                               {alertsCount > 0 && (
@@ -664,7 +658,7 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
 
                             {totalSteps > 0 && (
                               <div className="space-y-1">
-                                <div className="flex justify-between text-[9px] text-neutral-400">
+                                <div className="flex justify-between text-[9px] text-neutral-300">
                                   <span>Remediation</span>
                                   <span>{completedCount}/{totalSteps}</span>
                                 </div>
@@ -698,7 +692,7 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
                                   title="Advance to next stage"
                                   className="px-2 py-0.5 rounded bg-cyan-950/60 hover:bg-cyan-900/80 text-cyan-300 border border-cyan-500/30 transition-colors duration-150 flex items-center space-x-1 text-[9px]"
                                 >
-                                  <span>Advance</span>
+                                  <span>Next</span>
                                   <ChevronRight className="w-3 h-3" />
                                 </button>
                               )}
@@ -708,9 +702,9 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
                               type="button"
                               onClick={() => handleSelectIncident(inc)}
                               className="text-neutral-400 hover:text-cyan-400 flex items-center space-x-0.5 transition-colors duration-150"
+                              title="View details"
                             >
-                              <span>Detail</span>
-                              <ChevronRight className="w-3 h-3" />
+                              <ChevronRight className="w-3.5 h-3.5" />
                             </button>
                           </div>
                         </div>
@@ -739,7 +733,7 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-800/80 text-neutral-300">
+              <tbody className="divide-y divide-neutral-800 text-white">
                 {filteredIncidents.map((inc) => {
                   const completedCount = Array.isArray(inc.remediation_steps)
                     ? inc.remediation_steps.filter(s => typeof s === 'object' && s.completed).length
@@ -760,7 +754,7 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
                           {inc.severity}
                         </span>
                       </td>
-                      <td className="py-3 px-4 font-sans font-medium text-neutral-100 group-hover:text-cyan-300 transition max-w-xs truncate">
+                      <td className="py-3 px-4 font-sans font-medium text-white group-hover:text-cyan-300 transition max-w-xs truncate">
                         {inc.title}
                       </td>
                       <td className="py-3 px-4">
@@ -777,13 +771,13 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
                           ))}
                         </select>
                       </td>
-                      <td className="py-3 px-4 text-neutral-300">
+                      <td className="py-3 px-4 text-white">
                         {inc.assigned_analyst || 'SecOps Lead'}
                       </td>
-                      <td className="py-3 px-4 text-neutral-300">
+                      <td className="py-3 px-4 text-white">
                         {totalSteps > 0 ? `${completedCount}/${totalSteps} tasks` : '—'}
                       </td>
-                      <td className="py-3 px-4 text-neutral-300 text-[11px]">
+                      <td className="py-3 px-4 text-white text-[11px]">
                         {new Date(inc.created_at).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' })}
                       </td>
                       <td className="py-3 px-4 text-right">
@@ -839,10 +833,10 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
             </div>
 
             {/* Quick Status Advance Pipeline in Drawer */}
-            <div className="p-3.5 rounded-xl bg-neutral-950/70 border border-neutral-800 space-y-2">
+            <div className="space-y-2">
               <div className="flex items-center justify-between text-[10px] font-mono text-neutral-300">
-                <span className="uppercase tracking-wider font-bold">Incident Lifecycle State</span>
-                <span className="text-neutral-400">Click a stage to transition</span>
+                <span className="uppercase tracking-wider font-bold">Lifecycle State</span>
+                <span className="text-neutral-200">Select stage</span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                 {STAGES.map((stage) => {
@@ -855,7 +849,7 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
                       className={`py-2 px-2.5 rounded-lg text-[10px] font-mono font-bold transition-colors duration-150 flex items-center justify-center space-x-1.5 border ${
                         isCurrent
                           ? `${stage.badge}`
-                          : 'bg-neutral-900/60 text-neutral-300 border-neutral-800 hover:bg-neutral-800 hover:text-white'
+                          : 'bg-neutral-900 text-neutral-100 border-neutral-800 hover:bg-neutral-800 hover:text-white'
                       }`}
                     >
                       <span className={`w-1.5 h-1.5 rounded-full ${stage.dot}`}></span>
@@ -897,18 +891,18 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
 
             {/* Executive Summary */}
             {selectedIncident.summary && (
-              <div className="p-4 rounded-xl bg-neutral-950/60 border border-neutral-800 space-y-1">
-                <h4 className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-300">
-                  Incident Narrative &amp; Scope
+              <div className="pt-3 border-t border-neutral-800 space-y-1">
+                <h4 className="text-[10px] font-mono font-bold uppercase tracking-wider text-white">
+                  Scope
                 </h4>
-                <p className="text-xs text-neutral-200 leading-relaxed font-sans">
+                <p className="text-xs text-neutral-100 leading-relaxed font-sans">
                   {selectedIncident.summary}
                 </p>
               </div>
             )}
 
             {/* Interactive Remediation Checklist */}
-            <div className="p-4 rounded-xl bg-neutral-950/80 border border-neutral-800 space-y-3">
+            <div className="pt-3 border-t border-neutral-800 space-y-3">
               <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
                 <h4 className="text-xs font-mono font-bold text-cyan-300 uppercase tracking-wider flex items-center space-x-2">
                   <ShieldCheck className="w-4 h-4 text-cyan-400" />
@@ -953,8 +947,8 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
                     );
                   })
                 ) : (
-                  <p className="text-[11px] font-mono text-neutral-400 italic py-2">
-                    No remediation tasks attached. Add standard response tasks below.
+                  <p className="text-[11px] font-mono text-neutral-200 italic py-2">
+                    No remediation tasks. Add tasks below.
                   </p>
                 )}
               </div>
@@ -985,7 +979,7 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
             </div>
 
             {/* Forensic Findings Notes (Editable) */}
-            <div className="p-4 rounded-xl bg-neutral-950/80 border border-neutral-800 space-y-3">
+            <div className="pt-3 border-t border-neutral-800 space-y-3">
               <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
                 <h4 className="text-xs font-mono font-bold text-amber-300 uppercase tracking-wider flex items-center space-x-2">
                   <FileText className="w-4 h-4 text-amber-400" />
@@ -1031,7 +1025,7 @@ export default function IncidentManagementView({ onNavigateTab, onTelemetryUpdat
 
             {/* Correlated Forensic Alerts */}
             {selectedIncident.associated_alerts && selectedIncident.associated_alerts.length > 0 && (
-              <div className="p-4 rounded-xl bg-neutral-950/80 border border-neutral-800 space-y-3">
+              <div className="pt-3 border-t border-neutral-800 space-y-3">
                 <div className="flex items-center justify-between border-b border-neutral-800/80 pb-2">
                   <h4 className="text-xs font-mono font-bold text-rose-300 uppercase tracking-wider flex items-center space-x-2">
                     <Terminal className="w-4 h-4 text-rose-400" />

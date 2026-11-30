@@ -134,15 +134,15 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
           <h1 className="text-xl font-semibold text-white tracking-tight">
             AI Security Analyst
           </h1>
-          <p className="text-xs text-neutral-300 mt-1">
-            Automated alert explanations, forensic reasoning, and containment guidance.
+          <p className="text-xs text-neutral-400 mt-1">
+            Forensic reasoning and containment guidance.
           </p>
         </div>
 
         {/* Engine status indicator */}
         <div className="flex items-center space-x-2 text-xs text-neutral-300">
           <Cpu className="w-3.5 h-3.5 text-cyan-400" />
-          <span>{aiStatus?.gemini_configured ? 'Gemini 2.5 Flash' : 'Grounded SOC Engine'}</span>
+          <span>{aiStatus?.gemini_configured ? 'Gemini 2.5' : 'SOC Engine'}</span>
         </div>
       </div>
 
@@ -150,23 +150,23 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         
         {/* Left Column (5 Cols): Alert Selector & Structured Analysis */}
-        <div className="lg:col-span-5 space-y-4">
+        <div className="lg:col-span-5 rounded-xl border border-neutral-800 bg-neutral-900 overflow-hidden divide-y divide-neutral-800">
           
-          {/* Alert Selector Card */}
-          <div className="p-4 rounded-xl bg-neutral-900/90 border border-neutral-800 space-y-3">
+          {/* Alert Selector Surface */}
+          <div className="p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-200 flex items-center space-x-1.5">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-white flex items-center space-x-1.5">
                 <ShieldAlert className="w-3.5 h-3.5 text-amber-400" />
-                <span>Select Alert To Analyze</span>
+                <span>Select Alert</span>
               </span>
-              <span className="text-[10px] font-mono text-neutral-400">
-                {alerts.length} ALERTS IN QUEUE
+              <span className="text-[10px] font-mono text-neutral-300">
+                {alerts.length} QUEUED
               </span>
             </div>
 
             {alerts.length === 0 ? (
-              <p className="text-xs font-mono text-neutral-300 p-3 bg-neutral-950 rounded">
-                No security alerts currently recorded. Ingest logs to generate alerts.
+              <p className="text-xs font-mono text-neutral-200 p-3 bg-neutral-950 rounded">
+                No alerts recorded. Ingest logs to generate alerts.
               </p>
             ) : (
               <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
@@ -177,17 +177,17 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
                     onClick={() => setSelectedAlertId(al.id)}
                     className={`w-full text-left p-2.5 rounded-lg border text-xs transition-colors duration-150 flex items-center justify-between ${
                       selectedAlertId === al.id
-                        ? 'bg-cyan-950/70 border-cyan-500/50 text-cyan-200'
-                        : 'bg-neutral-950/60 border-neutral-800 hover:bg-neutral-800/80 text-neutral-200'
+                        ? 'bg-neutral-800 border-cyan-500 text-white'
+                        : 'bg-neutral-950 border-neutral-800 hover:bg-neutral-800/80 text-neutral-100'
                     }`}
                   >
                     <div className="flex items-center space-x-2 truncate">
                       <span className={`px-1.5 py-0.5 rounded text-[9px] font-mono font-bold shrink-0 border ${getSeverityStyle(al.severity)}`}>
                         {al.severity}
                       </span>
-                      <span className="font-medium truncate text-[11px]">{al.title}</span>
+                      <span className="font-medium truncate text-[11px] text-white">{al.title}</span>
                     </div>
-                    <ChevronRight className={`w-3.5 h-3.5 shrink-0 ${selectedAlertId === al.id ? 'text-cyan-400' : 'text-neutral-300'}`} />
+                    <ChevronRight className={`w-3.5 h-3.5 shrink-0 ${selectedAlertId === al.id ? 'text-cyan-400' : 'text-neutral-400'}`} />
                   </button>
                 ))}
               </div>
@@ -196,22 +196,22 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
 
           {/* Loading State */}
           {isExplaining && (
-            <div className="p-10 rounded-xl bg-neutral-900/90 border border-neutral-800 text-center space-y-3">
-              <RefreshCw className="w-6 h-6 text-cyan-400 mx-auto" />
-              <p className="text-xs font-mono text-neutral-300">Synthesizing forensic alert evidence...</p>
+            <div className="p-8 text-center space-y-2">
+              <RefreshCw className="w-5 h-5 text-cyan-400 mx-auto" />
+              <p className="text-xs font-mono text-neutral-200">Analyzing forensic evidence...</p>
             </div>
           )}
 
           {/* Error State */}
           {explainError && (
-            <div className="p-4 rounded-xl bg-rose-950/30 border border-rose-500/40 text-rose-300 text-xs font-mono">
+            <div className="p-4 bg-rose-950/40 text-rose-300 text-xs font-mono">
               Error: {explainError}
             </div>
           )}
 
           {/* Structured Analysis Results */}
           {!isExplaining && explanation && (
-            <div className="p-5 rounded-lg bg-neutral-900 border border-neutral-800 divide-y divide-neutral-800">
+            <div className="p-5 divide-y divide-neutral-800">
               {/* Alert Header Metadata */}
               <div className="pb-3 space-y-1.5">
                 <div className="flex items-center justify-between">
@@ -313,14 +313,13 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
               </div>
               <div>
                 <h3 className="text-xs font-bold text-white flex items-center space-x-2">
-                  <span>SOC ANALYST COPILOT CHAT</span>
+                  <span>ANALYST CHAT</span>
                   {selectedAlert && (
                     <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-neutral-800 text-cyan-300 border border-cyan-500/30">
-                      Ref: Alert #{selectedAlert.id}
+                      #{selectedAlert.id}
                     </span>
                   )}
                 </h3>
-                <p className="text-[10px] font-mono text-neutral-400">Live Q&amp;A • Ask about attack scope, rules, containment</p>
               </div>
             </div>
 
@@ -328,11 +327,11 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
               type="button"
               onClick={() => setMessages([{
                 role: 'assistant',
-                content: "Chat session refreshed. Select an alert or ask a question regarding your current security events."
+                content: "Session cleared. Select an alert or ask a question."
               }])}
               className="text-[10px] font-mono px-2 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white transition-colors duration-150"
             >
-              CLEAR CHAT
+              CLEAR
             </button>
           </div>
 

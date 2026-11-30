@@ -191,8 +191,8 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
           <h1 className="text-xl font-semibold text-white tracking-tight">
             Log Analyzer
           </h1>
-          <p className="text-xs text-neutral-300 mt-1">
-            Upload CSV/JSON audit trails to validate formats and detect suspicious authentication patterns.
+          <p className="text-xs text-neutral-400 mt-1">
+            Upload audit trails to validate formats and detect anomalies.
           </p>
         </div>
 
@@ -276,7 +276,7 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
             className={`w-full border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-colors duration-150 ${
               dragOver 
                 ? 'border-cyan-400 bg-cyan-950/20' 
-                : 'border-neutral-700 hover:border-neutral-600 bg-neutral-950/50'
+                : 'border-neutral-700 hover:border-neutral-600 bg-neutral-950'
             }`}
           >
             <input
@@ -289,11 +289,11 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
             <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mx-auto text-cyan-400 mb-3">
               <Upload className="w-6 h-6" />
             </div>
-            <p className="text-xs font-semibold text-neutral-100">
-              {isProcessing ? 'Validating, Parsing & Correlating Telemetry...' : 'Drop CSV or JSON security log file here, or click to browse'}
+            <p className="text-xs font-semibold text-white">
+              {isProcessing ? 'Validating...' : 'Drop log file here, or click to browse'}
             </p>
-            <p className="text-[11px] text-neutral-300 font-mono mt-1">
-              Supports standard authentication, audit, SSH, and web server logs
+            <p className="text-[11px] text-neutral-100 font-mono mt-1">
+              Supports CSV, JSON, NDJSON, and raw text logs
             </p>
           </button>
         )}
@@ -437,7 +437,7 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
       )}
 
       {/* Database Log Records Explorer */}
-      <div className="p-5 rounded-xl bg-neutral-900/90 border border-neutral-800 space-y-4">
+      <div className="space-y-4">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
           <div>
             <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-200 flex items-center space-x-2">
@@ -552,7 +552,7 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
             <tbody className="divide-y divide-neutral-800/60">
               {records.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-8 text-center text-neutral-300 text-xs">
+                  <td colSpan={7} className="py-8 text-center text-white text-xs">
                     {isLoadingRecords ? 'QUERYING DATABASE LOGS...' : 'NO MATCHING SECURITY LOGS FOUND'}
                   </td>
                 </tr>
@@ -565,27 +565,27 @@ export default function LogAnalyzerView({ onTelemetryUpdated }) {
                         onClick={() => setExpandedRowId(isExpanded ? null : row.id)}
                         className="hover:bg-neutral-900/80 transition-colors duration-150 cursor-pointer"
                       >
-                        <td className="py-2.5 px-3 text-neutral-300 text-[11px]">
+                        <td className="py-2.5 px-3 text-neutral-100 text-[11px]">
                           {new Date(row.timestamp).toISOString().replace('T', ' ').slice(0, 19)}
                         </td>
                         <td className="py-2.5 px-3 text-cyan-300 font-semibold">
                           {row.event_type}
                         </td>
-                        <td className="py-2.5 px-3 text-neutral-200">
+                        <td className="py-2.5 px-3 text-neutral-100">
                           {row.action}
                         </td>
-                        <td className="py-2.5 px-3 text-neutral-200">
+                        <td className="py-2.5 px-3 text-neutral-100">
                           <span className="bg-neutral-900 px-1.5 py-0.5 rounded border border-neutral-800">
                             {row.source_ip}
                           </span>
                         </td>
-                        <td className="py-2.5 px-3 text-neutral-200">
-                          {row.user_identity || <span className="text-neutral-300">—</span>}
+                        <td className="py-2.5 px-3 text-neutral-100">
+                          {row.user_identity || '—'}
                         </td>
                         <td className="py-2.5 px-3">
                           {getStatusBadge(row.status)}
                         </td>
-                        <td className="py-2.5 px-3 text-right text-neutral-300">
+                        <td className="py-2.5 px-3 text-right text-white">
                           {isExpanded ? <ChevronUp className="w-4 h-4 ml-auto" /> : <ChevronDown className="w-4 h-4 ml-auto" />}
                         </td>
                       </tr>
