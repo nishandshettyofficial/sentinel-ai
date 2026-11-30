@@ -1,21 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   Bot, 
-  Sparkles, 
   Send, 
   ShieldAlert, 
   CheckCircle2, 
   AlertTriangle, 
-  Terminal, 
   Clock, 
-  HelpCircle, 
   Cpu, 
-  Layers, 
-  ArrowRight, 
   RefreshCw,
   Info,
-  ShieldCheck,
-  FileCode2,
   ChevronRight
 } from 'lucide-react';
 import { 
@@ -110,7 +103,7 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
         ...prev,
         {
           role: 'assistant',
-          content: `⚠️ Error contacting AI Analyst service: ${err.message}. Please check backend logs or retry.`
+          content: `Error contacting AI Analyst service: ${err.message}. Please check backend logs or retry.`
         }
       ]);
     } finally {
@@ -123,33 +116,33 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
   const getSeverityStyle = (sev) => {
     switch (sev) {
       case 'CRITICAL':
-        return 'bg-rose-950/80 text-rose-400 border-rose-500/40 glow-rose';
+        return 'bg-rose-950/80 text-rose-300 border-rose-500/40';
       case 'HIGH':
-        return 'bg-amber-950/80 text-amber-400 border-amber-500/40';
+        return 'bg-amber-950/80 text-amber-300 border-amber-500/40';
       case 'MEDIUM':
-        return 'bg-cyan-950/80 text-cyan-400 border-cyan-500/40';
+        return 'bg-cyan-950/80 text-cyan-300 border-cyan-500/40';
       default:
-        return 'bg-emerald-950/80 text-emerald-400 border-emerald-500/40';
+        return 'bg-slate-800 text-slate-300 border-slate-700';
     }
   };
 
   return (
     <div className="space-y-6">
-      {/* Header Banner */}
-      <div className="p-4 rounded-xl bg-gradient-to-r from-slate-900 via-slate-900/90 to-cyan-950/40 border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-center space-x-3.5">
+      {/* Header */}
+      <div className="pb-4 border-b border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex items-start space-x-3.5">
           <div className="p-2.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
-            <Sparkles className="w-5 h-5 text-cyan-400 animate-pulse" />
+            <Cpu className="w-5 h-5 text-cyan-400" />
           </div>
           <div>
-            <h2 className="text-sm font-bold text-white flex items-center space-x-2">
-              <span>AI SECURITY ANALYST // GEMINI ASSISTANT</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-900/50 text-cyan-300 border border-cyan-500/40">
+            <h2 className="text-base font-semibold text-white flex items-center space-x-2">
+              <span>AI Security Analyst &amp; Copilot</span>
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700">
                 MODULE 4
               </span>
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Automated alert explanations, grounded forensic reasoning, and interactive containment guidance.
+            <p className="text-xs text-slate-300 mt-0.5">
+              Automated alert explanations, forensic reasoning, and containment guidance.
             </p>
           </div>
         </div>
@@ -158,10 +151,10 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
         <div className="flex items-center space-x-2 text-[10px] font-mono">
           <span className={`px-2.5 py-1 rounded border flex items-center space-x-1.5 ${
             aiStatus?.gemini_configured
-              ? 'bg-emerald-950/80 text-emerald-400 border-emerald-500/40'
-              : 'bg-cyan-950/80 text-cyan-300 border-cyan-500/40'
+              ? 'bg-slate-800 text-cyan-300 border-cyan-500/40'
+              : 'bg-slate-800 text-slate-300 border-slate-700'
           }`}>
-            <Cpu className="w-3.5 h-3.5" />
+            <Cpu className="w-3.5 h-3.5 text-cyan-400" />
             <span>Model: {aiStatus?.gemini_configured ? 'Gemini 2.5 Flash (Live)' : 'Grounded SOC Engine'}</span>
           </span>
         </div>
@@ -174,31 +167,32 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
         <div className="lg:col-span-5 space-y-4">
           
           {/* Alert Selector Card */}
-          <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3">
+          <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300 flex items-center space-x-1.5">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-200 flex items-center space-x-1.5">
                 <ShieldAlert className="w-3.5 h-3.5 text-amber-400" />
                 <span>Select Alert To Analyze</span>
               </span>
-              <span className="text-[10px] font-mono text-slate-500">
+              <span className="text-[10px] font-mono text-slate-400">
                 {alerts.length} ALERTS IN QUEUE
               </span>
             </div>
 
             {alerts.length === 0 ? (
-              <p className="text-xs font-mono text-slate-500 p-3 bg-slate-950 rounded">
+              <p className="text-xs font-mono text-slate-300 p-3 bg-slate-950 rounded">
                 No security alerts currently recorded. Ingest logs to generate alerts.
               </p>
             ) : (
               <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
                 {alerts.map((al) => (
                   <button
+                    type="button"
                     key={al.id}
                     onClick={() => setSelectedAlertId(al.id)}
-                    className={`w-full text-left p-2.5 rounded-lg border text-xs transition flex items-center justify-between ${
+                    className={`w-full text-left p-2.5 rounded-lg border text-xs transition-colors duration-150 flex items-center justify-between ${
                       selectedAlertId === al.id
                         ? 'bg-cyan-950/70 border-cyan-500/50 text-cyan-200'
-                        : 'bg-slate-950/60 border-slate-800/80 hover:bg-slate-900 text-slate-300'
+                        : 'bg-slate-950/60 border-slate-800 hover:bg-slate-800/80 text-slate-200'
                     }`}
                   >
                     <div className="flex items-center space-x-2 truncate">
@@ -207,7 +201,7 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
                       </span>
                       <span className="font-medium truncate text-[11px]">{al.title}</span>
                     </div>
-                    <ChevronRight className={`w-3.5 h-3.5 shrink-0 ${selectedAlertId === al.id ? 'text-cyan-400' : 'text-slate-600'}`} />
+                    <ChevronRight className={`w-3.5 h-3.5 shrink-0 ${selectedAlertId === al.id ? 'text-cyan-400' : 'text-slate-300'}`} />
                   </button>
                 ))}
               </div>
@@ -216,9 +210,9 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
 
           {/* Loading State */}
           {isExplaining && (
-            <div className="p-10 rounded-xl bg-slate-900/60 border border-slate-800 text-center space-y-3">
-              <RefreshCw className="w-6 h-6 text-cyan-400 animate-spin mx-auto" />
-              <p className="text-xs font-mono text-slate-400">Synthesizing forensic alert evidence...</p>
+            <div className="p-10 rounded-xl bg-slate-900/90 border border-slate-800 text-center space-y-3">
+              <RefreshCw className="w-6 h-6 text-cyan-400 mx-auto" />
+              <p className="text-xs font-mono text-slate-300">Synthesizing forensic alert evidence...</p>
             </div>
           )}
 
@@ -231,9 +225,9 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
 
           {/* Structured Analysis Results */}
           {!isExplaining && explanation && (
-            <div className="p-5 rounded-xl bg-slate-900/70 border border-slate-800 space-y-4">
+            <div className="p-5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-4">
               {/* Alert Header Metadata */}
-              <div className="border-b border-slate-800/80 pb-3 space-y-1.5">
+              <div className="border-b border-slate-800 pb-3 space-y-1.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-2">
                     <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${getSeverityStyle(explanation.severity)}`}>
@@ -241,11 +235,11 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
                     </span>
                     <span className="text-[10px] font-mono text-cyan-400">{explanation.rule_name}</span>
                   </div>
-                  <span className="text-[10px] font-mono text-slate-500">
+                  <span className="text-[10px] font-mono text-slate-400">
                     Engine: {explanation.provider === 'GEMINI_2_5_FLASH' ? 'Gemini 2.5 Flash' : 'Grounded Engine'}
                   </span>
                 </div>
-                <h3 className="text-sm font-bold text-white leading-snug">
+                <h3 className="text-sm font-semibold text-white leading-snug">
                   {explanation.alert_title}
                 </h3>
               </div>
@@ -256,7 +250,7 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
                   <Clock className="w-3 h-3" />
                   <span>1. What Happened (Incident Narrative)</span>
                 </span>
-                <p className="text-xs text-slate-200 leading-relaxed p-3 rounded-lg bg-slate-950/70 border border-slate-800/60">
+                <p className="text-xs text-slate-200 leading-relaxed p-3 rounded-lg bg-slate-950/70 border border-slate-800/70">
                   {explanation.what_happened}
                 </p>
               </div>
@@ -267,7 +261,7 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
                   <AlertTriangle className="w-3 h-3" />
                   <span>2. Why It Is Suspicious (Correlation Trigger)</span>
                 </span>
-                <p className="text-xs text-slate-200 leading-relaxed p-3 rounded-lg bg-slate-950/70 border border-slate-800/60">
+                <p className="text-xs text-slate-200 leading-relaxed p-3 rounded-lg bg-slate-950/70 border border-slate-800/70">
                   {explanation.why_suspicious}
                 </p>
               </div>
@@ -278,21 +272,21 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
                   <ShieldAlert className="w-3 h-3" />
                   <span>3. Potential Security Impact</span>
                 </span>
-                <p className="text-xs text-slate-200 leading-relaxed p-3 rounded-lg bg-slate-950/70 border border-slate-800/60">
+                <p className="text-xs text-slate-200 leading-relaxed p-3 rounded-lg bg-slate-950/70 border border-slate-800/70">
                   {explanation.potential_impact}
                 </p>
               </div>
 
               {/* Section 4: Tactical Defensive Actions */}
               <div className="space-y-2">
-                <span className="text-[10px] font-mono text-emerald-400 font-bold uppercase tracking-wider flex items-center space-x-1">
+                <span className="text-[10px] font-mono text-cyan-400 font-bold uppercase tracking-wider flex items-center space-x-1">
                   <CheckCircle2 className="w-3 h-3" />
                   <span>4. Recommended Defensive Actions</span>
                 </span>
-                <ul className="space-y-1.5 text-xs">
+                <ul className="divide-y divide-slate-800/70 rounded-lg bg-slate-950/70 border border-slate-800/70 text-xs">
                   {explanation.defensive_recommendations?.map((rec, i) => (
-                    <li key={i} className="flex items-start space-x-2 p-2 rounded-lg bg-slate-950/60 border border-slate-800/60 text-slate-200">
-                      <span className="text-emerald-400 font-mono font-bold shrink-0 mt-0.5">{i+1}.</span>
+                    <li key={i} className="flex items-start space-x-2 p-2.5 text-slate-200">
+                      <span className="text-cyan-400 font-mono font-bold shrink-0 mt-0.5">{i+1}.</span>
                       <span className="leading-snug">{rec}</span>
                     </li>
                   ))}
@@ -303,18 +297,18 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
               {explanation.mitre_attack_mapping && (
                 <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 flex items-center justify-between text-xs font-mono">
                   <div>
-                    <span className="text-slate-500 text-[10px] block">MITRE ATT&CK TECHNIQUE</span>
+                    <span className="text-slate-400 text-[10px] block">MITRE ATT&amp;CK TECHNIQUE</span>
                     <span className="text-cyan-300 font-semibold">{explanation.mitre_attack_mapping.technique}</span>
                   </div>
                   <div className="text-right">
-                    <span className="text-slate-500 text-[10px] block">TACTIC</span>
-                    <span className="text-slate-300">{explanation.mitre_attack_mapping.tactic}</span>
+                    <span className="text-slate-400 text-[10px] block">TACTIC</span>
+                    <span className="text-slate-200">{explanation.mitre_attack_mapping.tactic}</span>
                   </div>
                 </div>
               )}
 
               {/* Grounding & Ethics Disclaimer */}
-              <div className="p-2.5 rounded bg-amber-950/20 border border-amber-500/30 text-[10px] font-mono text-amber-200/90 leading-tight flex items-start space-x-2">
+              <div className="p-2.5 rounded bg-amber-950/20 border border-amber-500/30 text-[10px] font-mono text-amber-200 leading-tight flex items-start space-x-2">
                 <Info className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
                 <span>{explanation.disclaimer}</span>
               </div>
@@ -323,33 +317,34 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
         </div>
 
         {/* Right Column (7 Cols): Interactive AI Analyst Chat */}
-        <div className="lg:col-span-7 flex flex-col h-[740px] rounded-2xl bg-slate-900/60 border border-slate-800 overflow-hidden">
+        <div className="lg:col-span-7 flex flex-col h-[740px] rounded-2xl bg-slate-900/90 border border-slate-800 overflow-hidden">
           
           {/* Chat Header */}
-          <div className="p-3.5 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
+          <div className="p-3.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
             <div className="flex items-center space-x-2.5">
-              <div className="w-7 h-7 rounded-lg bg-cyan-950 border border-cyan-500/40 flex items-center justify-center text-cyan-400">
+              <div className="w-7 h-7 rounded-lg bg-slate-800 border border-cyan-500/40 flex items-center justify-center text-cyan-400">
                 <Bot className="w-4 h-4" />
               </div>
               <div>
                 <h3 className="text-xs font-bold text-white flex items-center space-x-2">
                   <span>SOC ANALYST COPILOT CHAT</span>
                   {selectedAlert && (
-                    <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-cyan-950 text-cyan-300 border border-cyan-500/30">
+                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 border border-cyan-500/30">
                       Ref: Alert #{selectedAlert.id}
                     </span>
                   )}
                 </h3>
-                <p className="text-[10px] font-mono text-slate-500">Live Q&A • Ask about attack scope, rules, containment</p>
+                <p className="text-[10px] font-mono text-slate-400">Live Q&amp;A • Ask about attack scope, rules, containment</p>
               </div>
             </div>
 
             <button
+              type="button"
               onClick={() => setMessages([{
                 role: 'assistant',
                 content: "Chat session refreshed. Select an alert or ask a question regarding your current security events."
               }])}
-              className="text-[10px] font-mono px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition"
+              className="text-[10px] font-mono px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors duration-150"
             >
               CLEAR CHAT
             </button>
@@ -363,7 +358,7 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
                 className={`flex items-start space-x-2.5 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 {msg.role !== 'user' && (
-                  <div className="w-6 h-6 rounded-md bg-cyan-950 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0 mt-0.5">
+                  <div className="w-6 h-6 rounded-md bg-slate-800 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0 mt-0.5">
                     <Bot className="w-3.5 h-3.5" />
                   </div>
                 )}
@@ -371,7 +366,7 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
                 <div className={`p-3.5 rounded-2xl max-w-[85%] leading-relaxed ${
                   msg.role === 'user'
                     ? 'bg-cyan-600 text-white font-medium rounded-tr-none'
-                    : 'bg-slate-950/80 border border-slate-800 text-slate-200 rounded-tl-none whitespace-pre-wrap'
+                    : 'bg-slate-950/90 border border-slate-800 text-slate-200 rounded-tl-none whitespace-pre-wrap'
                 }`}>
                   {msg.content}
                 </div>
@@ -379,8 +374,8 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
             ))}
 
             {isSendingChat && (
-              <div className="flex items-center space-x-2 text-slate-400 text-xs font-mono p-2">
-                <RefreshCw className="w-3.5 h-3.5 animate-spin text-cyan-400" />
+              <div className="flex items-center space-x-2 text-slate-300 text-xs font-mono p-2">
+                <RefreshCw className="w-3.5 h-3.5 text-cyan-400" />
                 <span>Gemini Analyst is formulating response...</span>
               </div>
             )}
@@ -388,7 +383,7 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
           </div>
 
           {/* Quick Prompt Suggestion Chips */}
-          <div className="p-2.5 bg-slate-950/70 border-t border-slate-800/80 flex flex-wrap gap-1.5">
+          <div className="p-2.5 bg-slate-950/70 border-t border-slate-800 flex flex-wrap gap-1.5">
             {[
               "What should I do first to contain this threat?",
               "Draft an iptables firewall block rule",
@@ -396,10 +391,11 @@ export default function AIAnalystView({ alerts = [], initialAlertId = null }) {
               "Map this alert to MITRE ATT&CK"
             ].map((promptText, i) => (
               <button
+                type="button"
                 key={i}
                 disabled={isSendingChat}
                 onClick={() => handleSendMessage(promptText)}
-                className="text-[10px] font-mono px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition"
+                className="text-[10px] font-mono px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 transition-colors duration-150"
               >
                 {promptText}
               </button>

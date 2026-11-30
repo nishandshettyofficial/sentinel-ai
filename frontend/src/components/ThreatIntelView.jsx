@@ -81,8 +81,8 @@ export default function ThreatIntelView({ onNavigateToLogs }) {
         };
       case 'BENIGN':
         return {
-          banner: 'bg-emerald-950/40 border-emerald-500/50 text-emerald-300',
-          badge: 'bg-emerald-950/80 text-emerald-400 border-emerald-500/40',
+          banner: 'bg-slate-900/90 border-cyan-500/40 text-cyan-200',
+          badge: 'bg-slate-800 text-cyan-300 border-cyan-500/40',
           icon: ShieldCheck,
           label: 'BENIGN / TRUSTED'
         };
@@ -101,21 +101,21 @@ export default function ThreatIntelView({ onNavigateToLogs }) {
 
   return (
     <div className="space-y-6">
-      {/* Header Banner */}
-      <div className="p-4 rounded-xl bg-gradient-to-r from-slate-900 via-slate-900/90 to-cyan-950/40 border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-center space-x-3.5">
+      {/* Header */}
+      <div className="pb-4 border-b border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex items-start space-x-3.5">
           <div className="p-2.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
-            <Globe2 className="w-5 h-5 animate-spin-slow" />
+            <Globe2 className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-sm font-bold text-white flex items-center space-x-2">
-              <span>THREAT INTELLIGENCE RADAR // REPUTATION ANALYSIS</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-900/50 text-cyan-300 border border-cyan-500/40">
+            <h2 className="text-base font-semibold text-white flex items-center space-x-2">
+              <span>Threat Intelligence &amp; Reputation</span>
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700">
                 MODULE 3
               </span>
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Query external threat feeds (VirusTotal, AbuseIPDB) and cross-reference with internal SOC event telemetry.
+            <p className="text-xs text-slate-300 mt-0.5">
+              Query external threat feeds and cross-reference internal telemetry.
             </p>
           </div>
         </div>
@@ -124,44 +124,44 @@ export default function ThreatIntelView({ onNavigateToLogs }) {
         <div className="flex flex-wrap items-center gap-2 self-start md:self-auto text-[10px] font-mono">
           <span className={`px-2 py-1 rounded border flex items-center space-x-1.5 ${
             providerStatus?.virustotal?.configured
-              ? 'bg-emerald-950/80 text-emerald-400 border-emerald-500/40'
-              : 'bg-slate-800/80 text-slate-400 border-slate-700'
+              ? 'bg-slate-800 text-cyan-300 border-cyan-500/40'
+              : 'bg-slate-800 text-slate-300 border-slate-700'
           }`}>
-            <span className={`w-1.5 h-1.5 rounded-full ${providerStatus?.virustotal?.configured ? 'bg-emerald-400 animate-ping' : 'bg-slate-500'}`}></span>
+            <span className={`w-1.5 h-1.5 rounded-full ${providerStatus?.virustotal?.configured ? 'bg-cyan-400' : 'bg-slate-400'}`}></span>
             <span>VirusTotal: {providerStatus?.virustotal?.configured ? 'API Connected' : 'Curated Fallback'}</span>
           </span>
           <span className={`px-2 py-1 rounded border flex items-center space-x-1.5 ${
             providerStatus?.abuseipdb?.configured
-              ? 'bg-emerald-950/80 text-emerald-400 border-emerald-500/40'
-              : 'bg-slate-800/80 text-slate-400 border-slate-700'
+              ? 'bg-slate-800 text-cyan-300 border-cyan-500/40'
+              : 'bg-slate-800 text-slate-300 border-slate-700'
           }`}>
-            <span className={`w-1.5 h-1.5 rounded-full ${providerStatus?.abuseipdb?.configured ? 'bg-emerald-400 animate-ping' : 'bg-slate-500'}`}></span>
+            <span className={`w-1.5 h-1.5 rounded-full ${providerStatus?.abuseipdb?.configured ? 'bg-cyan-400' : 'bg-slate-400'}`}></span>
             <span>AbuseIPDB: {providerStatus?.abuseipdb?.configured ? 'API Connected' : 'Curated Fallback'}</span>
           </span>
         </div>
       </div>
 
       {/* Investigation Search Bar & Sample Chips */}
-      <div className="p-5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-4">
+      <div className="p-5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-4">
         <form onSubmit={(e) => { e.preventDefault(); handleSearch(); }} className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Enter IP address or domain (e.g. 185.220.101.45, 1[.]1[.]1[.]1, evil-c2.top)..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-mono text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition"
+              className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-mono text-slate-200 placeholder-slate-400 focus:outline-none focus:border-cyan-500 transition-colors duration-150"
             />
           </div>
           <button
             type="submit"
             disabled={isLoading || !query.trim()}
-            className="flex items-center justify-center space-x-2 px-5 py-2.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 text-white text-xs font-mono font-medium shadow transition shrink-0"
+            className="flex items-center justify-center space-x-2 px-5 py-2.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 text-white text-xs font-mono font-medium transition-colors duration-150 shrink-0"
           >
             {isLoading ? (
               <>
-                <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                <RefreshCw className="w-3.5 h-3.5" />
                 <span>QUERYING FEEDS...</span>
               </>
             ) : (
@@ -174,11 +174,11 @@ export default function ThreatIntelView({ onNavigateToLogs }) {
         </form>
 
         {/* Sample Indicator Chips */}
-        <div className="pt-2 border-t border-slate-800/80 space-y-2">
+        <div className="pt-2 border-t border-slate-800 space-y-2">
           <div className="flex items-center justify-between text-[11px] font-mono">
             <span className="text-slate-400 uppercase tracking-wider text-[10px]">Quick Test Indicators:</span>
             {searchHistory.length > 0 && (
-              <span className="text-slate-500 text-[10px]">
+              <span className="text-slate-400 text-[10px]">
                 History: {searchHistory.slice(0, 3).join(', ')}
               </span>
             )}
@@ -186,21 +186,21 @@ export default function ThreatIntelView({ onNavigateToLogs }) {
           <div className="flex flex-wrap gap-2">
             {samples.map((s, idx) => (
               <button
+                type="button"
                 key={idx}
                 onClick={() => handleSearch(s.indicator)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-mono border transition flex items-center space-x-1.5 ${
+                className={`px-2.5 py-1 rounded-lg text-xs font-mono border transition-colors duration-150 flex items-center space-x-1.5 ${
                   query === s.indicator
-                    ? 'bg-cyan-950/80 text-cyan-300 border-cyan-500/40 glow-cyan'
-                    : 'bg-slate-950/80 hover:bg-slate-800/90 text-slate-300 border-slate-800'
+                    ? 'bg-cyan-950/80 text-cyan-300 border-cyan-500/40'
+                    : 'bg-slate-950 hover:bg-slate-800 text-slate-200 border-slate-800'
                 }`}
               >
                 <span>{s.indicator}</span>
-                <span className={`text-[9px] px-1 py-0.2 rounded font-bold ${
-                  s.risk === 'CRITICAL' ? 'bg-rose-950 text-rose-400' :
-                  s.risk === 'HIGH' ? 'bg-amber-950 text-amber-400' :
-                  s.risk === 'MEDIUM' ? 'bg-cyan-950 text-cyan-400' :
-                  s.risk === 'UNKNOWN' ? 'bg-slate-800 text-slate-400' :
-                  'bg-emerald-950 text-emerald-400'
+                <span className={`text-[9px] px-1 py-0.5 rounded font-bold ${
+                  s.risk === 'CRITICAL' ? 'bg-rose-950 text-rose-300' :
+                  s.risk === 'HIGH' ? 'bg-amber-950 text-amber-300' :
+                  s.risk === 'MEDIUM' ? 'bg-cyan-950 text-cyan-300' :
+                  'bg-slate-800 text-slate-300'
                 }`}>
                   {s.risk}
                 </span>
@@ -249,14 +249,14 @@ export default function ThreatIntelView({ onNavigateToLogs }) {
               </div>
 
               {/* Confidence Risk Score Meter */}
-              <div className="flex items-center space-x-4 bg-slate-950/70 p-3 rounded-xl border border-slate-800/80 shrink-0">
+              <div className="flex items-center space-x-4 bg-slate-950/80 p-3 rounded-xl border border-slate-800 shrink-0">
                 <div className="text-right">
-                  <span className="text-[10px] font-mono text-slate-500 uppercase block">Risk Score</span>
+                  <span className="text-[10px] font-mono text-slate-400 uppercase block">Risk Score</span>
                   <span className={`text-xl font-mono font-bold ${
                     report.confidence_score >= 70 ? 'text-rose-400' :
                     report.confidence_score >= 30 ? 'text-amber-400' :
-                    report.verdict === 'UNKNOWN' ? 'text-slate-400' :
-                    'text-emerald-400'
+                    report.verdict === 'UNKNOWN' ? 'text-slate-300' :
+                    'text-cyan-400'
                   }`}>
                     {report.confidence_score}/100
                   </span>
@@ -266,7 +266,7 @@ export default function ThreatIntelView({ onNavigateToLogs }) {
                     className={`h-full ${
                       report.confidence_score >= 70 ? 'bg-rose-500' :
                       report.confidence_score >= 30 ? 'bg-amber-500' :
-                      'bg-emerald-500'
+                      'bg-cyan-500'
                     }`}
                     style={{ width: `${Math.max(4, report.confidence_score)}%` }}
                   />
@@ -307,43 +307,43 @@ export default function ThreatIntelView({ onNavigateToLogs }) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             
             {/* Source 1: AbuseIPDB */}
-            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between space-y-3">
+            <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between space-y-3">
               <div className="space-y-2">
                 <div className="flex items-center justify-between border-b border-slate-800 pb-2">
                   <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-200 flex items-center space-x-1.5">
                     <Server className="w-3.5 h-3.5 text-cyan-400" />
                     <span>AbuseIPDB Telemetry</span>
                   </h4>
-                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">
+                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                     {report.abuseipdb?.status || (report.indicator_type === 'DOMAIN' ? 'N/A (Domain)' : 'OFFLINE')}
                   </span>
                 </div>
 
                 {report.abuseipdb ? (
-                  <div className="space-y-2 text-xs font-mono">
-                    <div className="flex items-center justify-between p-2 rounded bg-slate-950/60 border border-slate-800/60">
+                  <div className="divide-y divide-slate-800/70 text-xs font-mono">
+                    <div className="flex items-center justify-between py-2">
                       <span className="text-slate-400 text-[11px]">Abuse Confidence:</span>
-                      <span className={`font-bold ${report.abuseipdb.abuse_score >= 80 ? 'text-rose-400' : report.abuseipdb.abuse_score >= 20 ? 'text-amber-400' : 'text-emerald-400'}`}>
+                      <span className={`font-bold ${report.abuseipdb.abuse_score >= 80 ? 'text-rose-400' : report.abuseipdb.abuse_score >= 20 ? 'text-amber-400' : 'text-cyan-400'}`}>
                         {report.abuseipdb.abuse_score}%
                       </span>
                     </div>
-                    <div className="flex items-center justify-between p-2 rounded bg-slate-950/60 border border-slate-800/60">
+                    <div className="flex items-center justify-between py-2">
                       <span className="text-slate-400 text-[11px]">Total Reports:</span>
                       <span className="text-slate-200">{report.abuseipdb.total_reports} reports</span>
                     </div>
-                    <div className="flex items-center justify-between p-2 rounded bg-slate-950/60 border border-slate-800/60">
+                    <div className="flex items-center justify-between py-2">
                       <span className="text-slate-400 text-[11px]">ISP / ASN:</span>
-                      <span className="text-slate-300 truncate max-w-[140px]">{report.abuseipdb.isp || 'N/A'}</span>
+                      <span className="text-slate-200 truncate max-w-[140px]">{report.abuseipdb.isp || 'N/A'}</span>
                     </div>
-                    <div className="flex items-center justify-between p-2 rounded bg-slate-950/60 border border-slate-800/60">
+                    <div className="flex items-center justify-between py-2">
                       <span className="text-slate-400 text-[11px]">Tor Exit Node:</span>
-                      <span className={report.abuseipdb.is_tor ? 'text-rose-400 font-bold' : 'text-slate-400'}>
+                      <span className={report.abuseipdb.is_tor ? 'text-rose-400 font-bold' : 'text-slate-300'}>
                         {report.abuseipdb.is_tor ? 'YES (Confirmed)' : 'No'}
                       </span>
                     </div>
                   </div>
                 ) : (
-                  <div className="p-6 text-center text-[11px] font-mono text-slate-500">
+                  <div className="p-6 text-center text-[11px] font-mono text-slate-400">
                     {report.indicator_type === 'DOMAIN' 
                       ? 'AbuseIPDB queries apply specifically to IPv4/IPv6 addresses.' 
                       : 'No AbuseIPDB record available for this private/internal range.'}
@@ -352,50 +352,50 @@ export default function ThreatIntelView({ onNavigateToLogs }) {
               </div>
 
               {report.abuseipdb?.last_reported_at && (
-                <p className="text-[10px] font-mono text-slate-500 border-t border-slate-800 pt-2">
+                <p className="text-[10px] font-mono text-slate-400 border-t border-slate-800 pt-2">
                   Last Reported: {new Date(report.abuseipdb.last_reported_at).toLocaleDateString()}
                 </p>
               )}
             </div>
 
             {/* Source 2: VirusTotal */}
-            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between space-y-3">
+            <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between space-y-3">
               <div className="space-y-2">
                 <div className="flex items-center justify-between border-b border-slate-800 pb-2">
                   <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-200 flex items-center space-x-1.5">
                     <ShieldAlert className="w-3.5 h-3.5 text-rose-400" />
                     <span>VirusTotal Reputation</span>
                   </h4>
-                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">
+                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                     {report.virustotal?.status || 'OFFLINE'}
                   </span>
                 </div>
 
                 {report.virustotal ? (
-                  <div className="space-y-2 text-xs font-mono">
-                    <div className="flex items-center justify-between p-2 rounded bg-slate-950/60 border border-slate-800/60">
+                  <div className="divide-y divide-slate-800/70 text-xs font-mono">
+                    <div className="flex items-center justify-between py-2">
                       <span className="text-slate-400 text-[11px]">Security Vendors:</span>
                       <span className="text-slate-200">
                         <b className="text-rose-400">{report.virustotal.malicious_votes}</b> / {report.virustotal.malicious_votes + report.virustotal.harmless_votes + report.virustotal.undetected_votes} flagged
                       </span>
                     </div>
-                    <div className="flex items-center justify-between p-2 rounded bg-slate-950/60 border border-slate-800/60">
+                    <div className="flex items-center justify-between py-2">
                       <span className="text-slate-400 text-[11px]">Community Score:</span>
-                      <span className={report.virustotal.reputation_score < 0 ? 'text-rose-400 font-bold' : 'text-emerald-400'}>
+                      <span className={report.virustotal.reputation_score < 0 ? 'text-rose-400 font-bold' : 'text-cyan-400'}>
                         {report.virustotal.reputation_score}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between p-2 rounded bg-slate-950/60 border border-slate-800/60">
+                    <div className="flex items-center justify-between py-2">
                       <span className="text-slate-400 text-[11px]">Registrar / ASN:</span>
-                      <span className="text-slate-300 truncate max-w-[140px]">{report.virustotal.registrar_or_as_owner || 'N/A'}</span>
+                      <span className="text-slate-200 truncate max-w-[140px]">{report.virustotal.registrar_or_as_owner || 'N/A'}</span>
                     </div>
-                    <div className="flex items-center justify-between p-2 rounded bg-slate-950/60 border border-slate-800/60">
+                    <div className="flex items-center justify-between py-2">
                       <span className="text-slate-400 text-[11px]">Country:</span>
-                      <span className="text-slate-300">{report.virustotal.country || report.geolocation?.country || 'Unknown'}</span>
+                      <span className="text-slate-200">{report.virustotal.country || report.geolocation?.country || 'Unknown'}</span>
                     </div>
                   </div>
                 ) : (
-                  <div className="p-6 text-center text-[11px] font-mono text-slate-500">
+                  <div className="p-6 text-center text-[11px] font-mono text-slate-400">
                     VirusTotal data unavailable for RFC1918 private subnets.
                   </div>
                 )}
@@ -404,7 +404,7 @@ export default function ThreatIntelView({ onNavigateToLogs }) {
               {report.virustotal?.categories?.length > 0 && (
                 <div className="border-t border-slate-800 pt-2 flex flex-wrap gap-1">
                   {report.virustotal.categories.map((c, i) => (
-                    <span key={i} className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">
+                    <span key={i} className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">
                       {c}
                     </span>
                   ))}
@@ -413,7 +413,7 @@ export default function ThreatIntelView({ onNavigateToLogs }) {
             </div>
 
             {/* Source 3: Sentinel AI Internal SOC Telemetry Correlation */}
-            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between space-y-3">
+            <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between space-y-3">
               <div className="space-y-2">
                 <div className="flex items-center justify-between border-b border-slate-800 pb-2">
                   <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-200 flex items-center space-x-1.5">
@@ -422,30 +422,30 @@ export default function ThreatIntelView({ onNavigateToLogs }) {
                   </h4>
                   <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${
                     report.internal_soc_activity.observed_in_local_logs
-                      ? 'bg-amber-950/80 text-amber-300 border-amber-500/40 animate-pulse'
-                      : 'bg-slate-800 text-slate-400 border-slate-700'
+                      ? 'bg-amber-950/80 text-amber-300 border-amber-500/40'
+                      : 'bg-slate-800 text-slate-300 border-slate-700'
                   }`}>
                     {report.internal_soc_activity.observed_in_local_logs ? 'DETECTED LOCALLY' : 'NOT IN LOGS'}
                   </span>
                 </div>
 
-                <div className="space-y-2 text-xs font-mono">
-                  <div className="flex items-center justify-between p-2 rounded bg-slate-950/60 border border-slate-800/60">
+                <div className="divide-y divide-slate-800/70 text-xs font-mono">
+                  <div className="flex items-center justify-between py-2">
                     <span className="text-slate-400 text-[11px]">Logged Events:</span>
                     <span className="text-white font-bold">{report.internal_soc_activity.events_count} occurrences</span>
                   </div>
-                  <div className="flex items-center justify-between p-2 rounded bg-slate-950/60 border border-slate-800/60">
+                  <div className="flex items-center justify-between py-2">
                     <span className="text-slate-400 text-[11px]">Triggered Alerts:</span>
-                    <span className={report.internal_soc_activity.alerts_count > 0 ? 'text-rose-400 font-bold' : 'text-slate-400'}>
+                    <span className={report.internal_soc_activity.alerts_count > 0 ? 'text-rose-400 font-bold' : 'text-slate-300'}>
                       {report.internal_soc_activity.alerts_count} alerts
                     </span>
                   </div>
                   {report.internal_soc_activity.associated_users?.length > 0 && (
-                    <div className="p-2 rounded bg-slate-950/60 border border-slate-800/60">
+                    <div className="py-2">
                       <span className="text-slate-400 text-[11px] block mb-1">Targeted User Accounts:</span>
                       <div className="flex flex-wrap gap-1">
                         {report.internal_soc_activity.associated_users.map((u, i) => (
-                          <span key={i} className="text-[10px] px-1.5 py-0.2 rounded bg-slate-800 text-cyan-300">
+                          <span key={i} className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">
                             {u}
                           </span>
                         ))}
@@ -457,8 +457,9 @@ export default function ThreatIntelView({ onNavigateToLogs }) {
 
               {report.internal_soc_activity.observed_in_local_logs && onNavigateToLogs && (
                 <button
+                  type="button"
                   onClick={() => onNavigateToLogs(report.indicator)}
-                  className="w-full flex items-center justify-center space-x-1.5 py-1.5 rounded-lg bg-cyan-950 hover:bg-cyan-900/80 text-cyan-300 border border-cyan-500/30 text-xs font-mono transition"
+                  className="w-full flex items-center justify-center space-x-1.5 py-1.5 rounded-lg bg-cyan-950 hover:bg-cyan-900/80 text-cyan-300 border border-cyan-500/30 text-xs font-mono transition-colors duration-150"
                 >
                   <span>PIVOT TO LOG ANALYZER</span>
                   <ArrowRight className="w-3.5 h-3.5" />

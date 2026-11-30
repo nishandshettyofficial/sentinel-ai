@@ -3,43 +3,38 @@ import React from 'react';
 export default function MetricCard({ title, value, subtitle, icon: Icon, color = 'cyan', change, trend = 'up' }) {
   const colorMap = {
     cyan: {
-      border: 'border-cyan-500/20 hover:border-cyan-500/40',
+      border: 'border-slate-800 hover:border-cyan-500/40',
       text: 'text-cyan-400',
-      bgIcon: 'bg-cyan-500/10 text-cyan-400',
-      glow: 'group-hover:glow-cyan'
+      bgIcon: 'bg-cyan-500/10 text-cyan-400'
     },
     rose: {
-      border: 'border-rose-500/20 hover:border-rose-500/40',
+      border: 'border-slate-800 hover:border-rose-500/40',
       text: 'text-rose-400',
-      bgIcon: 'bg-rose-500/10 text-rose-400',
-      glow: 'group-hover:glow-rose'
+      bgIcon: 'bg-rose-500/10 text-rose-400'
     },
     amber: {
-      border: 'border-amber-500/20 hover:border-amber-500/40',
+      border: 'border-slate-800 hover:border-amber-500/40',
       text: 'text-amber-400',
-      bgIcon: 'bg-amber-500/10 text-amber-400',
-      glow: ''
+      bgIcon: 'bg-amber-500/10 text-amber-400'
     },
     emerald: {
-      border: 'border-emerald-500/20 hover:border-emerald-500/40',
-      text: 'text-emerald-400',
-      bgIcon: 'bg-emerald-500/10 text-emerald-400',
-      glow: 'group-hover:glow-emerald'
+      border: 'border-slate-800 hover:border-cyan-500/40',
+      text: 'text-cyan-400',
+      bgIcon: 'bg-cyan-500/10 text-cyan-400'
     },
     purple: {
-      border: 'border-purple-500/20 hover:border-purple-500/40',
-      text: 'text-purple-400',
-      bgIcon: 'bg-purple-500/10 text-purple-400',
-      glow: ''
+      border: 'border-slate-800 hover:border-slate-600',
+      text: 'text-slate-300',
+      bgIcon: 'bg-slate-800 text-slate-300'
     }
   };
 
   const scheme = colorMap[color] || colorMap.cyan;
 
   return (
-    <div className={`group relative p-4 rounded-xl bg-slate-900/60 border ${scheme.border} transition-all duration-300 ${scheme.glow}`}>
+    <div className={`relative p-4 rounded-xl bg-slate-900/90 border ${scheme.border} transition-colors duration-150`}>
       <div className="flex items-center justify-between">
-        <span className="text-xs font-mono text-slate-400 tracking-wider uppercase">{title}</span>
+        <span className="text-xs font-mono text-slate-300 tracking-wider uppercase">{title}</span>
         <div className={`p-2 rounded-lg ${scheme.bgIcon}`}>
           <Icon className="w-4 h-4" />
         </div>
@@ -49,7 +44,7 @@ export default function MetricCard({ title, value, subtitle, icon: Icon, color =
         <span className="text-2xl font-bold font-mono text-white tracking-tight">{value}</span>
         {change && (
           <span className={`text-[11px] font-mono font-medium ${
-            trend === 'up' ? 'text-rose-400' : 'text-emerald-400'
+            trend === 'up' ? 'text-rose-400' : 'text-cyan-400'
           }`}>
             {change}
           </span>

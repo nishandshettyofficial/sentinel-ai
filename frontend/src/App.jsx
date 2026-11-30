@@ -106,19 +106,20 @@ export default function App() {
             )}
 
             {currentTab !== 'dashboard' && currentTab !== 'logs' && currentTab !== 'threats' && currentTab !== 'ai' && currentTab !== 'incidents' && (
-              <div className="p-12 rounded-2xl bg-slate-900/40 border border-slate-800 text-center space-y-4 max-w-2xl mx-auto my-12">
-                <div className="w-14 h-14 rounded-2xl bg-cyan-950/80 border border-cyan-500/30 flex items-center justify-center mx-auto text-cyan-400 glow-cyan">
-                  <Construction className="w-7 h-7 animate-bounce" />
+              <div className="p-12 rounded-xl bg-slate-900/90 border border-slate-800/80 text-center space-y-4 max-w-2xl mx-auto my-12">
+                <div className="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700/80 flex items-center justify-center mx-auto text-cyan-400">
+                  <Construction className="w-6 h-6" />
                 </div>
-                <h3 className="text-lg font-bold text-white tracking-wide">
-                  {currentTab === 'reports' && 'Module 6: PDF Security Report Generator'}
+                <h3 className="text-lg font-semibold text-white tracking-tight">
+                  {currentTab === 'reports' ? 'PDF Security Report Generator' : 'Module Unavailable'}
                 </h3>
-                <p className="text-xs text-slate-400 leading-relaxed font-mono">
-                  Module architecture verified & queued. Development will proceed progressively milestone by milestone.
+                <p className="text-xs text-slate-300 leading-relaxed font-mono">
+                  Module architecture verified and queued for progressive milestone delivery.
                 </p>
                 <button
+                  type="button"
                   onClick={() => setCurrentTab('dashboard')}
-                  className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-cyan-400 border border-slate-700 transition"
+                  className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-cyan-400 border border-slate-700 transition-colors duration-150"
                 >
                   Return to Security Dashboard
                 </button>
