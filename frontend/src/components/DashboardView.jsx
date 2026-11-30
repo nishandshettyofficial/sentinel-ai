@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, PlaySquare } from 'lucide-react';
 import EventVolumeChart from './EventVolumeChart';
 import SeverityDistribution from './SeverityDistribution';
 import AlertsList from './AlertsList';
@@ -52,14 +52,25 @@ export default function DashboardView({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => onNavigateTab('logs')}
-          className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-md bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-medium transition-colors duration-150 self-start sm:self-auto"
-        >
-          <span>Ingest Log File</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => onNavigateTab('stageshow')}
+            className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-md bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-700 text-xs font-medium transition-colors duration-150 self-start sm:self-auto"
+          >
+            <PlaySquare className="w-3.5 h-3.5 text-cyan-400" />
+            <span>Launch Stage Simulator</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigateTab('logs')}
+            className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-md bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-medium transition-colors duration-150 self-start sm:self-auto"
+          >
+            <span>Ingest Log File</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
 
       {/* Unified 4-Column KPI Strip (No Floating Card Bloat or Fake Deltas) */}
@@ -79,52 +90,54 @@ export default function DashboardView({
         ))}
       </div>
 
-      {/* Charts & Severity Split */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 p-5 rounded-lg bg-neutral-900 border border-neutral-800 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      {/* Telemetry Surface (Integrated Panel) */}
+      <section className="rounded-xl border border-neutral-800 bg-neutral-900/80 overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-neutral-800">
+          <div className="lg:col-span-2 p-6 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 className="text-sm font-medium text-white">
+                  Event Volume &amp; Alert Frequency
+                </h2>
+                <p className="text-xs text-neutral-400">
+                  Incoming telemetry over the past 6 hours
+                </p>
+              </div>
+              <div className="flex items-center space-x-4 text-xs text-neutral-300">
+                <span className="flex items-center space-x-1.5">
+                  <span className="w-2 h-2 rounded-full bg-cyan-400" />
+                  <span>Events</span>
+                </span>
+                <span className="flex items-center space-x-1.5">
+                  <span className="w-2 h-2 rounded-full bg-amber-400" />
+                  <span>Failed Logins</span>
+                </span>
+                <span className="flex items-center space-x-1.5">
+                  <span className="w-2 h-2 rounded-full bg-rose-400" />
+                  <span>Alerts</span>
+                </span>
+              </div>
+            </div>
+            <EventVolumeChart data={trends} />
+          </div>
+
+          <div className="p-6 space-y-4 bg-neutral-950/40">
             <div>
               <h2 className="text-sm font-medium text-white">
-                Event Volume &amp; Alert Frequency
+                Severity Breakdown
               </h2>
               <p className="text-xs text-neutral-400">
-                Incoming telemetry over the past 6 hours
+                Distribution by threat impact rating
               </p>
             </div>
-            <div className="flex items-center space-x-4 text-xs text-neutral-300">
-              <span className="flex items-center space-x-1.5">
-                <span className="w-2 h-2 rounded-full bg-cyan-400" />
-                <span>Events</span>
-              </span>
-              <span className="flex items-center space-x-1.5">
-                <span className="w-2 h-2 rounded-full bg-amber-400" />
-                <span>Failed Logins</span>
-              </span>
-              <span className="flex items-center space-x-1.5">
-                <span className="w-2 h-2 rounded-full bg-rose-400" />
-                <span>Alerts</span>
-              </span>
-            </div>
+            <SeverityDistribution severity={summary?.severity_distribution} />
           </div>
-          <EventVolumeChart data={trends} />
         </div>
+      </section>
 
-        <div className="p-5 rounded-lg bg-neutral-900 border border-neutral-800 space-y-4">
-          <div>
-            <h2 className="text-sm font-medium text-white">
-              Severity Breakdown
-            </h2>
-            <p className="text-xs text-neutral-400">
-              Distribution by threat impact rating
-            </p>
-          </div>
-          <SeverityDistribution severity={summary?.severity_distribution} />
-        </div>
-      </div>
-
-      {/* Alerts Queue & Event Stream */}
+      {/* Activity & Prioritized Triage Split */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="p-5 rounded-lg bg-neutral-900 border border-neutral-800 space-y-4">
+        <div className="p-5 rounded-xl bg-neutral-900 border border-neutral-800/80 space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-sm font-medium text-white">
@@ -141,7 +154,7 @@ export default function DashboardView({
           <AlertsList alerts={alerts} onAlertUpdated={onRefresh} onNavigateTab={onNavigateTab} />
         </div>
 
-        <div className="lg:col-span-2 p-5 rounded-lg bg-neutral-900 border border-neutral-800 space-y-4">
+        <div className="lg:col-span-2 p-5 rounded-xl bg-neutral-900/60 border border-neutral-800 space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-sm font-medium text-white">

@@ -5,6 +5,7 @@ import {
   Globe2,
   Bot,
   AlertTriangle,
+  PlaySquare,
   FileSpreadsheet
 } from 'lucide-react';
 
@@ -14,6 +15,7 @@ const NAVIGATION_ITEMS = [
   { id: 'threats', name: 'Threat Intel', icon: Globe2 },
   { id: 'ai', name: 'AI Analyst', icon: Bot },
   { id: 'incidents', name: 'Incidents', icon: AlertTriangle },
+  { id: 'stageshow', name: 'StageShow Sim', icon: PlaySquare },
   { id: 'reports', name: 'Reports', icon: FileSpreadsheet }
 ];
 

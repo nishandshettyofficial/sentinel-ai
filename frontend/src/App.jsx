@@ -6,6 +6,7 @@ import LogAnalyzerView from './components/LogAnalyzerView';
 import ThreatIntelView from './components/ThreatIntelView';
 import AIAnalystView from './components/AIAnalystView';
 import IncidentManagementView from './components/IncidentManagementView';
+import StageShowShowcase from './components/StageShowShowcase';
 import { 
   fetchHealth, 
   fetchDashboardSummary, 
@@ -105,7 +106,11 @@ export default function App() {
               <IncidentManagementView onNavigateTab={setCurrentTab} onTelemetryUpdated={loadData} />
             )}
 
-            {currentTab !== 'dashboard' && currentTab !== 'logs' && currentTab !== 'threats' && currentTab !== 'ai' && currentTab !== 'incidents' && (
+            {currentTab === 'stageshow' && (
+              <StageShowShowcase onNavigateTab={setCurrentTab} />
+            )}
+
+            {currentTab !== 'dashboard' && currentTab !== 'logs' && currentTab !== 'threats' && currentTab !== 'ai' && currentTab !== 'incidents' && currentTab !== 'stageshow' && (
               <div className="p-12 rounded-xl bg-neutral-900/90 border border-neutral-800/80 text-center space-y-4 max-w-2xl mx-auto my-12">
                 <div className="w-12 h-12 rounded-xl bg-neutral-800 border border-neutral-700/80 flex items-center justify-center mx-auto text-cyan-400">
                   <Construction className="w-6 h-6" />
